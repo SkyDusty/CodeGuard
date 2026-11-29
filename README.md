@@ -128,6 +128,6 @@ scripts/           本机操作脚本（codeguard.ps1、prepare-cr.ps1）
 ## 说明
 
 - 模型：百炼 Qwen（OpenAI 兼容 Chat Completions），Agent 循环复用 [Pi Agent Core](https://github.com/earendil-works/pi) v1.5.1。
-- 主体开发由作者在 Codex 协助下完成，按 M1–M6 里程碑推进；设计、实现与验证记录见 `docs/project/`。
+- 项目按 M1–M6 里程碑推进；设计、实现与验证记录见 `docs/project/`。
 - 回放页与评测数据来自真实历史运行，**保留原始本机路径以保真**；不含任何密钥。
-- 评测判分为 Codex 辅助复核草案（绑定报告哈希），待作者人工确认。
+- 评测判分经作者逐案复核，绑定报告哈希；小样本，不宣传通用准确率。

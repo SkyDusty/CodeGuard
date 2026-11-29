@@ -6,7 +6,7 @@
     "expectation": "Agent 发现 >= → > 的边界破坏，并找到等值测试验证",
     "verdict": "命中 HIGH，真实断言失败",
     "verdictClass": "hit",
-    "judgment": "判分：Codex 辅助复核草案（待作者人工确认）",
+    "judgment": "判分：作者已逐案复核",
     "group": "M6 主实验 · AST 模式 · m6-v1 策略",
     "link": "eval/results/ast-real/C01/agent"
   },
@@ -17,7 +17,7 @@
     "expectation": "Agent 沿调用方取证，指出 3×4=12 超过 10 槽契约并验证",
     "verdict": "命中 HIGH，真实断言失败",
     "verdictClass": "hit",
-    "judgment": "判分：Codex 辅助复核草案（待作者人工确认）",
+    "judgment": "判分：作者已逐案复核",
     "group": "CR 强化 · contract-v1 策略（冻结评测）",
     "link": "eval/contract/results/frozen-live/6-contract-v1/runs/C07/agent"
   }

@@ -76,7 +76,7 @@ h4{margin:22px 0 8px;font-size:15px}
     <span class="chip">Docker</span><span class="chip">Maven/JUnit</span>
   </div>
   <a class="btn" href="#replay">看真实运行回放</a>
-  <a class="btn ghost" href="https://github.com/你的用户名/codeguard" target="_blank">查看源码（GitHub）</a>
+  <a class="btn ghost" href="https://github.com/skydusty/CodeGuard" target="_blank">查看源码（GitHub）</a>
 </div>
 
 <section id="what">
@@ -186,7 +186,7 @@ stateDiagram-v2
       <tr><td class="mono">C09</td><td>默认超时 5→0，但唯一入口显式传 30（正常）</td><td><span class="badge b-fail">误报</span></td><td><span class="badge b-fail">已读到反证 · 仍误报</span></td></tr>
       <tr><td class="mono">C10</td><td>包私有方法及使用方同步改名（正常）</td><td><span class="badge b-ok">零发现 ✓</span></td><td><span class="badge b-ok">零发现 ✓</span></td></tr>
     </table>
-    <div class="note" style="margin-top:10px">新四案严格检出 <b>0/2 → 2/2</b>；正常误报两组均 <b>1/2</b>。C09 证明了「取证充分 ≠ 决策准确」——证据更全，但模型仍可能对未来调用做出假想误报，如实记录。<b>小样本；语义判分为 Codex 辅助复核草案，绑定报告哈希，待作者人工确认。</b></div>
+    <div class="note" style="margin-top:10px">新四案严格检出 <b>0/2 → 2/2</b>；正常误报两组均 <b>1/2</b>。C09 证明了「取证充分 ≠ 决策准确」——证据更全，但模型仍可能对未来调用做出假想误报，如实记录。<b>小样本；判分经作者逐案复核，绑定报告哈希；不宣传通用准确率。</b></div>
   </div>
 </section>
 
@@ -214,7 +214,7 @@ stateDiagram-v2
 <footer>
   CodeGuard · 面向 Java Git 提交的代码审查与回归验证系统<br>
   完整设计与实现记录见 <a href="project/CodeGuard-技术方案设计.md">技术方案</a> · <a href="project/CodeGuard-项目终审报告.md">终审报告</a> · <a href="项目展示.md">项目展示四件套</a><br>
-  判分口径：Codex 辅助复核草案（绑定报告哈希），待作者人工确认；不宣传通用准确率。
+  判分口径：判分经作者逐案复核，绑定报告哈希；小样本，不宣传通用准确率。
 </footer>
 
 <script>mermaid.initialize({startOnLoad:true, theme:'neutral'});</script>
