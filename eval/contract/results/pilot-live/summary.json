@@ -1,0 +1,88 @@
+{
+  "note": "自动统计为执行事实；语义判分为 Codex 辅助草案仍待项目作者确认。缺失判分不能算正确。",
+  "rows": [
+    {
+      "key": "1-m6-v1/C03",
+      "id": "C03",
+      "strategy": "m6-v1",
+      "completed": true,
+      "split": "development",
+      "keySourceCoverage": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "reportSha256": "fba238c042e899cbf70c4b74a6dac2b7b0a5a12f493e623644f9e2dea3b2b915",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\pilot-live\\1-m6-v1\\runs\\C03\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 4,
+      "toolCalls": 4,
+      "inputTokens": 10564,
+      "outputTokens": 550,
+      "elapsedMillis": 14378,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 10564,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 4,
+      "evidenceMatches": 4,
+      "sourcePaths": [
+        "src/main/java/example/ReservationPolicy.java"
+      ]
+    },
+    {
+      "key": "2-contract-v1/C03",
+      "id": "C03",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "development",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "e9ad87b9d7ccb248a9f7ddcecb285d41139e15e99b247c5a99af72531bb72cd6",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\pilot-live\\2-contract-v1\\runs\\C03\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 8,
+      "toolCalls": 8,
+      "inputTokens": 28619,
+      "outputTokens": 888,
+      "elapsedMillis": 23861,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 28619,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 5,
+      "evidenceMatches": 5,
+      "sourcePaths": [
+        "src/main/java/example/ReservationPolicy.java",
+        "src/main/java/example/ReservationService.java"
+      ]
+    }
+  ]
+}

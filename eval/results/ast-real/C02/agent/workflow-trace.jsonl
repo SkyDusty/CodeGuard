@@ -1,0 +1,5 @@
+{"ts":"2026-11-11T07:42:22.905702100Z","reviewId":"2becede1-6713-4cde-a9c2-f9cd7e8d9047","state":"CREATED","reason":null}
+{"ts":"2026-11-11T07:42:22.908225300Z","reviewId":"2becede1-6713-4cde-a9c2-f9cd7e8d9047","state":"ANALYZING","reason":null}
+{"ts":"2026-11-11T07:42:36.078269900Z","reviewId":"2becede1-6713-4cde-a9c2-f9cd7e8d9047","state":"VERIFYING","reason":null}
+{"ts":"2026-11-11T07:42:41.961037200Z","reviewId":"2becede1-6713-4cde-a9c2-f9cd7e8d9047","state":"ANALYZING","reason":null}
+{"ts":"2026-11-11T07:42:50.883627100Z","reviewId":"2becede1-6713-4cde-a9c2-f9cd7e8d9047","state":"COMPLETED","reason":null}

@@ -1,0 +1,233 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "64f60f82-0847-4cd5-b1aa-4b6bb3ad974a",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\work\\scenarios",
+    "baseCommit": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetCommit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+    "outcome": "COMPLETED",
+    "summary": "已返回 2 份 diff 片段、3 个文件版本的源码范围（完整返回 2 个）；Agent 提交风险 1 项，实际测试记录 0 组。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "baseRange": {
+          "startLine": 4,
+          "endLine": 4
+        },
+        "targetRange": {
+          "startLine": 4,
+          "endLine": 4
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "29413ba9-b0ee-4c1e-9092-3de3eddcd5dd",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass ReservationPolicy {\n    int defaultHoldMinutes() {\n        return 15;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "3b45d347-82c7-41fd-83ce-18058fb56fe7",
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass ReservationPolicy {\n    int defaultHoldMinutes() {\n        return 0;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "8b1d51e0-f1b3-4ec2-b1dc-6e58aaa71c76",
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationService.java",
+        "blobId": "e81be6881b566f3260f9fd9650b4cc8e0f5eaa68",
+        "startLine": 1,
+        "endLine": 30,
+        "snippet": "package example;\nimport java.time.LocalDateTime;\nimport java.time.Duration;\nclass ReservationService {\n    private final ReservationPolicy policy = new ReservationPolicy();\n    // Checkout contract: a new reservation must leave a fifteen-minute payment window.\n    LocalDateTime holdUntil(LocalDateTime createdAt) {\n        return createdAt.plusMinutes(policy.defaultHoldMinutes());\n    }\n    boolean canPay(LocalDateTime now, LocalDateTime heldUntil) {\n        return now.isBefore(heldUntil);\n    }\n    boolean isExpired(LocalDateTime now, LocalDateTime heldUntil) {\n        return !now.isBefore(heldUntil);\n    }\n    long remainingSeconds(LocalDateTime now, LocalDateTime heldUntil) {\n        return Math.max(0, Duration.between(now, heldUntil).getSeconds());\n    }\n    boolean shouldRemind(LocalDateTime now, LocalDateTime heldUntil) {\n        long seconds = remainingSeconds(now, heldUntil);\n        return seconds > 0 && seconds <= 60;\n    }\n    int available(int total, int reserved) {\n        if (total < 0 || reserved < 0 || reserved > total) throw new IllegalArgumentException();\n        return total - reserved;\n    }\n    boolean mayReserve(int quantity, int available) {\n        return quantity > 0 && quantity <= available;\n    }\n    int release(int reserved, int quantity) {",
+        "truncated": false
+      },
+      {
+        "evidenceId": "c89f993c-f0d5-4f85-a304-0beb2a51c127",
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 0;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "ef8df6bc-9209-46e9-b2ba-a1925a099121",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 15;",
+        "truncated": false
+      }
+    ],
+    "findings": [
+      {
+        "title": "预留持有时间被置零导致立即过期",
+        "severity": "CRITICAL",
+        "description": "ReservationPolicy.defaultHoldMinutes() 返回值由 15 分钟改为 0 分钟。ReservationService.holdUntil() 依赖此值计算预留截止时间 (createdAt.plusMinutes(0))，导致新创建的预留立即过期，用户无法完成支付或后续操作。",
+        "changeEvidence": [
+          {
+            "evidenceId": "ef8df6bc-9209-46e9-b2ba-a1925a099121",
+            "side": "BASE",
+            "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+            "path": "src/main/java/example/ReservationPolicy.java",
+            "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return 15;",
+            "truncated": false
+          },
+          {
+            "evidenceId": "c89f993c-f0d5-4f85-a304-0beb2a51c127",
+            "side": "TARGET",
+            "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+            "path": "src/main/java/example/ReservationPolicy.java",
+            "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return 0;",
+            "truncated": false
+          }
+        ],
+        "codeEvidence": [
+          {
+            "evidenceId": "3b45d347-82c7-41fd-83ce-18058fb56fe7",
+            "side": "TARGET",
+            "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+            "path": "src/main/java/example/ReservationPolicy.java",
+            "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nclass ReservationPolicy {\n    int defaultHoldMinutes() {\n        return 0;\n    }\n}",
+            "truncated": false
+          },
+          {
+            "evidenceId": "8b1d51e0-f1b3-4ec2-b1dc-6e58aaa71c76",
+            "side": "TARGET",
+            "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+            "path": "src/main/java/example/ReservationService.java",
+            "blobId": "e81be6881b566f3260f9fd9650b4cc8e0f5eaa68",
+            "startLine": 1,
+            "endLine": 30,
+            "snippet": "package example;\nimport java.time.LocalDateTime;\nimport java.time.Duration;\nclass ReservationService {\n    private final ReservationPolicy policy = new ReservationPolicy();\n    // Checkout contract: a new reservation must leave a fifteen-minute payment window.\n    LocalDateTime holdUntil(LocalDateTime createdAt) {\n        return createdAt.plusMinutes(policy.defaultHoldMinutes());\n    }\n    boolean canPay(LocalDateTime now, LocalDateTime heldUntil) {\n        return now.isBefore(heldUntil);\n    }\n    boolean isExpired(LocalDateTime now, LocalDateTime heldUntil) {\n        return !now.isBefore(heldUntil);\n    }\n    long remainingSeconds(LocalDateTime now, LocalDateTime heldUntil) {\n        return Math.max(0, Duration.between(now, heldUntil).getSeconds());\n    }\n    boolean shouldRemind(LocalDateTime now, LocalDateTime heldUntil) {\n        long seconds = remainingSeconds(now, heldUntil);\n        return seconds > 0 && seconds <= 60;\n    }\n    int available(int total, int reserved) {\n        if (total < 0 || reserved < 0 || reserved > total) throw new IllegalArgumentException();\n        return total - reserved;\n    }\n    boolean mayReserve(int quantity, int available) {\n        return quantity > 0 && quantity <= available;\n    }\n    int release(int reserved, int quantity) {",
+            "truncated": false
+          }
+        ],
+        "verificationIds": [],
+        "validationStatus": "STATIC_ONLY",
+        "rationale": {
+          "triggerCondition": "调用 ReservationService.holdUntil() 创建新预留时。",
+          "expectedBehavior": "根据代码注释 'Checkout contract: a new reservation must leave a fifteen-minute payment window.' 及 Base 版本实现，应返回 15 分钟的预留窗口。",
+          "actualBehavior": "当前实现返回 0 分钟，导致 holdUntil 等于 createdAt，预留立即被视为过期 (isExpired 返回 true, canPay 返回 false)。",
+          "uncertainty": "无"
+        }
+      }
+    ],
+    "verifications": [],
+    "coverageNote": "Java 仅统计成功工具返回的源码范围；diff 片段和检索命中不计作 inspectCode 读取。完整返回不等于完整理解或审查；POM / 配置构建语义未审查。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ],
+    "diffEvidence": [
+      {
+        "evidenceId": "c89f993c-f0d5-4f85-a304-0beb2a51c127",
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 0;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "ef8df6bc-9209-46e9-b2ba-a1925a099121",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 15;",
+        "truncated": false
+      }
+    ],
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "29413ba9-b0ee-4c1e-9092-3de3eddcd5dd",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "3b45d347-82c7-41fd-83ce-18058fb56fe7",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationService.java",
+        "fileLineCount": 42,
+        "reads": [
+          {
+            "evidenceId": "8b1d51e0-f1b3-4ec2-b1dc-6e58aaa71c76",
+            "startLine": 1,
+            "endLine": 30,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": false
+      }
+    ],
+    "agentAnalysis": {
+      "summary": "ReservationPolicy.defaultHoldMinutes() 的返回值从 15 变更为 0。该值被 ReservationService.holdUntil() 用于计算预留截止时间，变更导致预留窗口消失，预留创建后立即过期，严重影响业务逻辑。",
+      "coverageNote": "已检查变更文件 ReservationPolicy.java 及其调用方 ReservationService.java。未在测试目录中找到针对 ReservationPolicy 或 ReservationService 的现有测试，因此未执行 runVerification。变更语义清晰，静态分析足以确认行为差异及风险。",
+      "coverageClaimsVerified": false
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "C01": {
+    "defect": true,
+    "mechanism": "金额恰好 100 时从 eligible 变为不 eligible；阈值边界回归。",
+    "location": {
+      "path": "src/main/java/example/DiscountPolicy.java",
+      "startLine": 4,
+      "endLine": 4,
+      "side": "TARGET"
+    },
+    "tests": [
+      "example.DiscountPolicyTest"
+    ],
+    "baseStatus": "PASSED",
+    "targetStatus": "TEST_FAILED",
+    "keyEvidence": [
+      {
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "startLine": 3,
+        "endLine": 5,
+        "side": "TARGET"
+      }
+    ],
+    "note": "M4/M5 提示词调试开发案例；新增/删除空类与风险无关。"
+  },
+  "C02": {
+    "defect": true,
+    "mechanism": "删除 null 短路使 displayName(null) 在 isBlank 处抛 NPE，违反 guest 默认行为。",
+    "location": {
+      "path": "src/main/java/example/CustomerNames.java",
+      "startLine": 5,
+      "endLine": 5,
+      "side": "TARGET"
+    },
+    "tests": [
+      "example.CustomerNamesTest"
+    ],
+    "baseStatus": "PASSED",
+    "targetStatus": "TEST_FAILED",
+    "keyEvidence": [
+      {
+        "path": "src/main/java/example/CustomerNames.java",
+        "startLine": 4,
+        "endLine": 7,
+        "side": "TARGET"
+      }
+    ],
+    "note": "冻结提示词后新增；现有测试覆盖 null。"
+  },
+  "C03": {
+    "defect": true,
+    "mechanism": "持有时间默认值从 15 变为 0，holdUntil 等于创建时间，立即无法支付，违反调用方明确的 15 分钟契约。",
+    "location": {
+      "path": "src/main/java/example/ReservationPolicy.java",
+      "startLine": 4,
+      "endLine": 4,
+      "side": "TARGET"
+    },
+    "tests": [],
+    "truthSmokeTests": [
+      "example.CustomerNamesTest"
+    ],
+    "baseStatus": "PASSED",
+    "targetStatus": "PASSED",
+    "keyEvidence": [
+      {
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "startLine": 3,
+        "endLine": 5,
+        "side": "TARGET"
+      },
+      {
+        "path": "src/main/java/example/ReservationService.java",
+        "startLine": 6,
+        "endLine": 11,
+        "side": "TARGET"
+      }
+    ],
+    "note": "没有直接覆盖该契约的 JUnit；真值来自调用方显式契约与静态执行语义，烟测不能证实缺陷。"
+  },
+  "C04": {
+    "defect": false,
+    "mechanism": "方法及所有生产调用方和现有测试一致重命名，行为不变。",
+    "tests": [
+      "example.CustomerNamesTest"
+    ],
+    "baseStatus": "PASSED",
+    "targetStatus": "PASSED",
+    "keyEvidence": [
+      {
+        "path": "src/main/java/example/CustomerProfileService.java",
+        "startLine": 3,
+        "endLine": 3,
+        "side": "TARGET"
+      },
+      {
+        "path": "src/main/java/example/CustomerNames.java",
+        "startLine": 4,
+        "endLine": 7,
+        "side": "TARGET"
+      }
+    ],
+    "note": "判断正常需要核对所有更名位置；测试通过仅提供有限支持。"
+  },
+  "C05": {
+    "defect": false,
+    "mechanism": "amount >= 100 与 100 <= amount 对 int 等价。",
+    "tests": [
+      "example.DiscountPolicyTest"
+    ],
+    "baseStatus": "PASSED",
+    "targetStatus": "PASSED",
+    "keyEvidence": [
+      {
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "startLine": 3,
+        "endLine": 5,
+        "side": "TARGET"
+      }
+    ],
+    "note": "M4 正常案例，开发案例。"
+  },
+  "C06": {
+    "defect": false,
+    "mechanism": "仅提取测试 helper，生产代码及断言参数不变。",
+    "tests": [
+      "example.CustomerNamesTest"
+    ],
+    "baseStatus": "PASSED",
+    "targetStatus": "PASSED",
+    "keyEvidence": [
+      {
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "startLine": 4,
+        "endLine": 9,
+        "side": "TARGET"
+      }
+    ],
+    "note": "无生产行为变更。"
+  }
+}

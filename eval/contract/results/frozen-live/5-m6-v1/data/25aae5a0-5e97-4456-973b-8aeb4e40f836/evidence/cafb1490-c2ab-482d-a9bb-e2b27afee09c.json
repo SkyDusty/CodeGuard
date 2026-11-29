@@ -1,0 +1,1 @@
+{"evidenceId":"cafb1490-c2ab-482d-a9bb-e2b27afee09c","side":"BASE","commit":"7b16930e5a42fd4bbb4d4973d549590a1c074ac5","path":"src/main/java/example/LeasePolicy.java","blobId":"97199ee8b3d64afcdc005b3d6fce9fd449fa2968","startLine":3,"endLine":3,"snippet":"    int ttlSeconds() {","truncated":false}

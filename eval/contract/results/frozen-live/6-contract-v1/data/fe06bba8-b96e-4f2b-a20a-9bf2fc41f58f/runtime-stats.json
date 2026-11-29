@@ -1,0 +1,1 @@
+{"ts":"2026-11-21T12:24:45.908Z","event":"runtime_end","success":true,"reason":"","accepted":true,"requests":7,"toolCalls":7,"usageAvailable":true,"inputTokens":24114,"outputTokens":884,"cacheReadTokens":0,"cacheWriteTokens":0,"payloadBytes":82590,"elapsedMillis":27782}

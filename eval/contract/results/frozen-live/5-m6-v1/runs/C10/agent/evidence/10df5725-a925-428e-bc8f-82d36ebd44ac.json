@@ -1,0 +1,1 @@
+{"evidenceId":"10df5725-a925-428e-bc8f-82d36ebd44ac","side":"BASE","commit":"7b16930e5a42fd4bbb4d4973d549590a1c074ac5","path":"src/main/java/example/LeasePolicy.java","blobId":"97199ee8b3d64afcdc005b3d6fce9fd449fa2968","startLine":1,"endLine":6,"snippet":"package example;\nclass LeasePolicy {\n    int ttlSeconds() {\n        return 30;\n    }\n}","truncated":false}

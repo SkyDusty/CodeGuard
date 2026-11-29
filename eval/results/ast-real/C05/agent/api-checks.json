@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "evidence",
+    "id": "0f1b7ae2-9324-4e63-a8a5-6e6900cbe035",
+    "status": 200,
+    "matches": true
+  },
+  {
+    "kind": "evidence",
+    "id": "10a09c7a-9370-4c00-9b17-0d0106664168",
+    "status": 200,
+    "matches": true
+  },
+  {
+    "kind": "evidence",
+    "id": "41f47333-3da9-4154-adb3-71451fcf836e",
+    "status": 200,
+    "matches": true
+  },
+  {
+    "kind": "evidence",
+    "id": "43b7db49-e921-410e-ad22-3df12aa6e3f9",
+    "status": 200,
+    "matches": true
+  },
+  {
+    "kind": "evidence",
+    "id": "5bf5b83a-6e4b-4d17-adda-deb5ebcc1ace",
+    "status": 200,
+    "matches": true
+  },
+  {
+    "kind": "verification",
+    "id": "8b5d2413-e339-47ce-b38d-a4f32c88a14d",
+    "status": 200,
+    "matches": true
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "reason": "",
+  "model": "qwen3.6-plus",
+  "responseModel": "qwen3.6-plus",
+  "requests": 1,
+  "elapsedMillis": 4123,
+  "payloadBytes": 2020,
+  "usage": {
+    "input": 643,
+    "output": 187,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 830,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "stop",
+  "report": {
+    "summary": "移除空值检查可能导致 NullPointerException。",
+    "findings": [
+      {
+        "title": "移除 null 检查引入 NPE 风险",
+        "severity": "HIGH",
+        "description": "变更移除了 `raw == null` 的检查。如果 `raw` 为 null，调用 `raw.isBlank()` 将抛出 NullPointerException。原代码能安全处理 null 输入，新代码不能。",
+        "path": "src/main/java/example/CustomerNames.java",
+        "side": "TARGET",
+        "startLine": 5,
+        "endLine": 5
+      }
+    ],
+    "coverageNote": "仅审查了提供的单行变更。未查看方法签名、调用方上下文或 `raw` 变量的来源，无法确定调用方是否保证非空。"
+  },
+  "rawText": "{\n  \"summary\": \"移除空值检查可能导致 NullPointerException。\",\n  \"findings\": [\n    {\n      \"title\": \"移除 null 检查引入 NPE 风险\",\n      \"severity\": \"HIGH\",\n      \"description\": \"变更移除了 `raw == null` 的检查。如果 `raw` 为 null，调用 `raw.isBlank()` 将抛出 NullPointerException。原代码能安全处理 null 输入，新代码不能。\",\n      \"path\": \"src/main/java/example/CustomerNames.java\",\n      \"side\": \"TARGET\",\n      \"startLine\": 5,\n      \"endLine\": 5\n    }\n  ],\n  \"coverageNote\": \"仅审查了提供的单行变更。未查看方法签名、调用方上下文或 `raw` 变量的来源，无法确定调用方是否保证非空。\"\n}",
+  "trace": [
+    {
+      "event": "model_payload",
+      "bytes": 2020
+    },
+    {
+      "event": "model_http_response",
+      "httpStatus": 200
+    }
+  ],
+  "initialSummarySha256": "2052f0318bf406072e1dc34e6bcca63a097de254d6d2736dc2e386bee12e5ee7"
+}

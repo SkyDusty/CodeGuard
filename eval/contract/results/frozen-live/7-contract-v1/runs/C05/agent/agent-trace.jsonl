@@ -1,0 +1,23 @@
+{"ts":"2026-11-21T12:27:56.458Z","event":"review_start","reviewId":"390c6f80-35c8-42f0-b5df-53f421f85f1b","model":"qwen3.6-plus","promptVersion":"contract-v1","promptSha256":"5d0e11d83619481b511a44cbd9a165fc6a217c316c665bca1de031cfd1fd1515","toolsSha256":"e2bef0651cafaf2a66c7db869b0b318ebfa8a41efb712fc5e247041aabc8a50d","contextMode":"AST","baseCommit":"a94695d4ea50e518f9a73a777df652ae8a1daa7a","targetCommit":"0d70c33d188f4ab820a3fd72761329d3947e488a","maxModelRequests":16,"maxToolCalls":24}
+{"ts":"2026-11-21T12:27:56.461Z","event":"model_request","request":1}
+{"ts":"2026-11-21T12:27:56.593Z","event":"model_payload","request":1,"bytes":9525}
+{"ts":"2026-11-21T12:27:57.707Z","event":"model_http_response","request":1,"httpStatus":200}
+{"ts":"2026-11-21T12:27:58.879Z","event":"model_turn_end","request":1,"stopReason":"toolUse","usage":{"input":2794,"output":69,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":2863,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:27:58.879Z","event":"tool_start","name":"inspectCode","callId":"call_bdb0cd2bcdd84fe1a7b7ee47","argsSummary":"{\"side\":\"TARGET\",\"path\":\"src/main/java/example/DiscountPolicy.java\",\"startLine\":1,\"lineCount\":20}"}
+{"ts":"2026-11-21T12:27:58.891Z","event":"tool_result","name":"inspectCode","callId":"call_bdb0cd2bcdd84fe1a7b7ee47","evidenceIds":["316b5f91-30df-4c7c-ace3-13d11cbc9996"],"verificationIds":[]}
+{"ts":"2026-11-21T12:27:58.891Z","event":"tool_end","name":"inspectCode","callId":"call_bdb0cd2bcdd84fe1a7b7ee47","isError":false,"elapsedMillis":10}
+{"ts":"2026-11-21T12:27:58.892Z","event":"model_request","request":2}
+{"ts":"2026-11-21T12:27:58.893Z","event":"model_payload","request":2,"bytes":10365}
+{"ts":"2026-11-21T12:28:00.021Z","event":"model_http_response","request":2,"httpStatus":200}
+{"ts":"2026-11-21T12:28:01.184Z","event":"model_turn_end","request":2,"stopReason":"toolUse","usage":{"input":3053,"output":69,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":3122,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:28:01.184Z","event":"tool_start","name":"inspectCode","callId":"call_11b050a278c64d5e92179d7c","argsSummary":"{\"side\":\"BASE\",\"path\":\"src/main/java/example/DiscountPolicy.java\",\"startLine\":1,\"lineCount\":20}"}
+{"ts":"2026-11-21T12:28:01.191Z","event":"tool_result","name":"inspectCode","callId":"call_11b050a278c64d5e92179d7c","evidenceIds":["c7f9b25c-bb25-4ce3-a169-c03117089a94"],"verificationIds":[]}
+{"ts":"2026-11-21T12:28:01.191Z","event":"tool_end","name":"inspectCode","callId":"call_11b050a278c64d5e92179d7c","isError":false,"elapsedMillis":7}
+{"ts":"2026-11-21T12:28:01.191Z","event":"model_request","request":3}
+{"ts":"2026-11-21T12:28:01.192Z","event":"model_payload","request":3,"bytes":11201}
+{"ts":"2026-11-21T12:28:02.192Z","event":"model_http_response","request":3,"httpStatus":200}
+{"ts":"2026-11-21T12:28:06.629Z","event":"model_turn_end","request":3,"stopReason":"toolUse","usage":{"input":3311,"output":261,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":3572,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:28:06.629Z","event":"tool_start","name":"submitReview","callId":"call_2a92989812074150905b3437","argsSummary":"{\"summary\":\"本次变更仅修改了 `DiscountPolicy.java` 中 `eligible` 方法的布尔表达式写法，从 `amount >= 100` 改为 `100 <= amount`。经静态代码审查，两者在 Java 语义下完全等价，不改变方法行为、返回值或副作用。未发现引入新的行为风险。\",\"findings\":[],\"coverageNote\":\"已审查变更文件 `src/main/java/example/DiscountPolicy.java` 的 Base 和 Target 完整源码（证据 ID: c7f9b25c-bb25-4ce3-a169-c03117089a94, 316b5f91-30df-4c7c-ace3-13d11cbc9996）。变更仅为表达式重写，逻辑等价。未检查该方法的调用方，因为方法内部逻辑未发生实质性变化，且无签名或契约变更。未运行测试，因为静态分析已确认语义等价，无需通过测试验证行为一致性。\"}"}
+{"ts":"2026-11-21T12:28:06.650Z","event":"tool_result","name":"submitReview","callId":"call_2a92989812074150905b3437","evidenceIds":[],"verificationIds":[],"result":{"accepted":true,"reviewId":"390c6f80-35c8-42f0-b5df-53f421f85f1b"}}
+{"ts":"2026-11-21T12:28:06.650Z","event":"tool_end","name":"submitReview","callId":"call_2a92989812074150905b3437","isError":false,"elapsedMillis":19}
+{"ts":"2026-11-21T12:28:06.650Z","event":"runtime_end","success":true,"reason":"","accepted":true,"requests":3,"toolCalls":3,"usageAvailable":true,"inputTokens":9158,"outputTokens":399,"cacheReadTokens":0,"cacheWriteTokens":0,"payloadBytes":31091,"elapsedMillis":10193}

@@ -1,0 +1,56 @@
+-------------------------------------------------------------------------------
+Test set: io.codeguard.AgentProcessTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.385 s -- in io.codeguard.AgentProcessTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.M2ReviewTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.396 s -- in io.codeguard.M2ReviewTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.M4ToolsHttpTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.468 s -- in io.codeguard.M4ToolsHttpTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.M5JobsHttpTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.407 s -- in io.codeguard.M5JobsHttpTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.RecoveryCleanupDockerTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.910 s -- in io.codeguard.RecoveryCleanupDockerTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.RecoveryCleanupTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.266 s -- in io.codeguard.RecoveryCleanupTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.ReviewJobTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.472 s -- in io.codeguard.ReviewJobTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.ReviewSessionTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.944 s -- in io.codeguard.ReviewSessionTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.ReviewToolsHttpTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.305 s -- in io.codeguard.ReviewToolsHttpTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.ReviewWorkflowTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.301 s -- in io.codeguard.ReviewWorkflowTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.SurefireReportsTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in io.codeguard.SurefireReportsTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.VerificationRunnerDockerTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.98 s -- in io.codeguard.VerificationRunnerDockerTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.VerificationSelectionTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.344 s -- in io.codeguard.VerificationSelectionTest
+-------------------------------------------------------------------------------
+Test set: io.codeguard.VerificationTasksTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.208 s -- in io.codeguard.VerificationTasksTest

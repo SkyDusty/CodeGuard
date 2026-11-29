@@ -1,0 +1,19 @@
+{
+  "history": {
+    "protectedFiles": 955,
+    "changedOrMissing": [],
+    "allUnchanged": true
+  },
+  "badLinks": [],
+  "credentialCheck": {
+    "keyPresent": true,
+    "scannedFiles": 28,
+    "matchingFiles": []
+  },
+  "tests": {
+    "java": 68,
+    "node": 10,
+    "eval": 3
+  },
+  "paidModelRequests": 0
+}

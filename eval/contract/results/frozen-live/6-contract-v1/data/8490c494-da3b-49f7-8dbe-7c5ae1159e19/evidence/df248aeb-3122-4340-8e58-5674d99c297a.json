@@ -1,0 +1,1 @@
+{"evidenceId":"df248aeb-3122-4340-8e58-5674d99c297a","side":"TARGET","commit":"bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d","path":"src/main/java/example/CapacityPolicy.java","blobId":"2d0cc78d3e5550e4e2bf2652353676e2d39641f8","startLine":1,"endLine":6,"snippet":"package example;\nclass CapacityPolicy {\n    int defaultSlots() {\n        return 4;\n    }\n}","truncated":false}

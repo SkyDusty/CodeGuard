@@ -1,0 +1,102 @@
+[
+  {
+    "caseId": "C02",
+    "method": "历史工具参数重放到真实Commit分析；并非重新运行模型审查",
+    "newReviewId": "26f98020-9ca6-40cf-9916-899d0eaa070a",
+    "paidModelRequests": 0,
+    "verificationExecutions": 0,
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/CustomerNames.java",
+        "fileLineCount": 63,
+        "reads": [
+          {
+            "evidenceId": "69b105d5-0890-448c-8ce1-325153e7376d",
+            "startLine": 1,
+            "endLine": 20,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": false
+      },
+      {
+        "side": "TARGET",
+        "commit": "a90e4c3064b07e93560441a3e42e409256151495",
+        "path": "src/main/java/example/CustomerNames.java",
+        "fileLineCount": 63,
+        "reads": [
+          {
+            "evidenceId": "fb9be157-f955-4df2-803e-206d4013ae80",
+            "startLine": 1,
+            "endLine": 20,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": false
+      },
+      {
+        "side": "TARGET",
+        "commit": "a90e4c3064b07e93560441a3e42e409256151495",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "fileLineCount": 8,
+        "reads": [
+          {
+            "evidenceId": "19561671-d899-4878-aa30-6ba64c3f35fe",
+            "startLine": 1,
+            "endLine": 8,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      }
+    ],
+    "analysisMarkedUnverified": true
+  },
+  {
+    "caseId": "C04",
+    "method": "历史工具参数重放到真实Commit分析；并非重新运行模型审查",
+    "newReviewId": "753472b4-b3f6-4b7e-80dd-008ee7c25b25",
+    "paidModelRequests": 0,
+    "verificationExecutions": 0,
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/CustomerNames.java",
+        "fileLineCount": 63,
+        "reads": [
+          {
+            "evidenceId": "de80b4ba-3213-4397-8a34-776aa78c134b",
+            "startLine": 1,
+            "endLine": 63,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "ab5793c88aeb6807d4fc96dbfe7540f239d2719a",
+        "path": "src/main/java/example/CustomerNames.java",
+        "fileLineCount": 63,
+        "reads": [
+          {
+            "evidenceId": "ac16cca9-86bf-42e6-9290-ed97dab2e030",
+            "startLine": 1,
+            "endLine": 63,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      }
+    ],
+    "analysisMarkedUnverified": true
+  }
+]

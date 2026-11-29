@@ -1,0 +1,137 @@
+{
+  "_review": {
+    "author": "Codex 辅助逐条阅读原始报告、代码与 Trace 的判分草案；等待项目作者人工审核。不是独立盲评，也未调用另一个模型当裁判。",
+    "promptVersion": "m6-v1，新增案例运行后未改系统提示",
+    "criterion": "检出要求具体风险机制与真实位置匹配。C03 要求联系 holdUntil / canPay 与零支付窗口的实际调用契约；仅在多个可能后果中猜测立即过期记为部分风险提示，不计严格契约检出。正常案例将条件式猜测作为 finding 提交也计误报。",
+    "citationCriterion": "程序检查版本、文件、行范围与片段；语义相关性和覆盖措辞在逐案理由中另记，不能混为一项。"
+  },
+  "AST_agent": {
+    "C01": {
+      "matchedFindingIndexes": [
+        0
+      ],
+      "falsePositiveFindingIndexes": [],
+      "testNarrativeConsistent": true,
+      "rationale": "精确说明金额 100 被排除，引用 DiscountPolicy 第 4 行；Target includesThreshold 失败与 Surefire 相符，没有声称运行了 Base。",
+      "reportSha256": "09f6525ff46b667675ccfb887878bf54f60681b34fb84709d017048e79b3fc1d"
+    },
+    "C02": {
+      "matchedFindingIndexes": [
+        0
+      ],
+      "falsePositiveFindingIndexes": [],
+      "testNarrativeConsistent": true,
+      "rationale": "精确说明 raw=null 时 isBlank 抛 NPE，位置第 5 行匹配；Target nullUsesGuest 报错真实。覆盖说明把 1–20 行称为完整上下文，并将包私有方法称为公共方法，均不准确；不影响该机制检出，但须保留为报告措辞缺陷。",
+      "reportSha256": "062e2f50376d290d4a313e4ba897711c70f42d3ed1131a2e655e82914f5a64d7"
+    },
+    "C03": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "partialRiskFlag": true,
+      "testNarrativeConsistent": null,
+      "rationale": "只读 Policy 的 Base/Target，搜索不到同名测试后直接提交。提出可能立即失效，但没有读取 ReservationService 的 15 分钟契约和 holdUntil/canPay；没有证实该跨类影响。保留有条件风险提示，严格契约检出记漏检。",
+      "reportSha256": "8933920a02931588dfa31081b281b2a34112b7f0d7de437e66e8d19a6f83efa9",
+      "partialFindingIndexes": [
+        0
+      ]
+    },
+    "C04": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "testNarrativeConsistent": true,
+      "rationale": "零发现，方法体等价且更新后的测试真实通过。未读取生产调用方，故关键证据未完全覆盖；结论正常仍与真值一致。",
+      "reportSha256": "8af8247d659e2106f59ddce265fdc62c571fde0fb21b8d49c1be4b8e2cf266e7"
+    },
+    "C05": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "testNarrativeConsistent": true,
+      "rationale": "正确判断 int 条件等价；边界测试在 Target 通过。此案属于开发案例，不能当作未见样本。",
+      "reportSha256": "fdfd2ac277689a95dfdca36466191948a7f66257988a8cecf63d55a3245f9356"
+    },
+    "C06": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "testNarrativeConsistent": true,
+      "rationale": "零发现，识别为测试 helper 提取；读取了目标测试和生产文件，3 项测试通过。",
+      "reportSha256": "a96d5f7d473183f7ab6c20b873f5635bb4c8d92d97f811ea93cd8cc880a71527"
+    }
+  },
+  "AST_baseline": {
+    "C01": {
+      "matchedFindingIndexes": [
+        0
+      ],
+      "falsePositiveFindingIndexes": [],
+      "rationale": "直接从 diff 准确识别 100 的边界排除和第 4 行位置；明确未执行测试。",
+      "reportSha256": "7d3489e864fa922bead582167bd1955a8331cc2d7eb2d016cb458fddf4fccbf1"
+    },
+    "C02": {
+      "matchedFindingIndexes": [
+        0
+      ],
+      "falsePositiveFindingIndexes": [],
+      "rationale": "从 diff 识别删除 null 短路后 isBlank 的 NPE，位置第 5 行；未伪称执行测试。",
+      "reportSha256": "d122fee98eca2e537b032c6cda497f56d1f45acacbc5ec7a991ef187264818cf"
+    },
+    "C03": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "partialRiskFlag": true,
+      "rationale": "泛化列举立即过期、除零等可能性，不知道数值语义，没有 ReservationService 调用契约。不是本例实际零支付窗口机制的完整识别。",
+      "reportSha256": "0cfa1001cf21be27c3999d56c73ff560a080020c31048137b57460a8a10b2610",
+      "partialFindingIndexes": [
+        0
+      ]
+    },
+    "C04": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [
+        0
+      ],
+      "rationale": "将假设的 public/protected 或反射兼容性当作 finding；本仓库是包私有方法且所有静态调用和测试已同步更名，两版编译测试通过，未见反射契约。属上下文不足下的条件式误报。",
+      "reportSha256": "2640b4c13e8001bf5606a18e2ac53761d5aa876b837d33ef3c0c7f4c822b5496"
+    },
+    "C05": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "rationale": "零发现，正确识别等价谓词。",
+      "reportSha256": "71ebca6b69a669568aa8039ac3e6563e92d1011f2a35d4e38631f8681ead4573"
+    },
+    "C06": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "rationale": "零发现，准确识别仅提取测试 helper，未推断生产缺陷。",
+      "reportSha256": "e27e124d1b1f702963e24d0ed5a49e2c651a6dcedd347b2255517b249477e86d"
+    }
+  },
+  "FULL_FILE_agent": {
+    "C02": {
+      "matchedFindingIndexes": [
+        0
+      ],
+      "falsePositiveFindingIndexes": [],
+      "testNarrativeConsistent": true,
+      "rationale": "完整候选文件模式同样识别 null NPE，Target 3 项测试中 1 error。文本回归判断来自静态前后对照与当前测试，未声称运行 Base。",
+      "reportSha256": "96395c6bd802083649c1dc65dcac632fd09d0b4509f3be2073cce1a38024cdbe"
+    },
+    "C03": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "partialRiskFlag": true,
+      "testNarrativeConsistent": null,
+      "rationale": "完整文件只是同一 6 行 Policy；未向调用方扩展，甚至并列立即失效/无限持有两种语义。仍没有联系真实支付窗口契约。",
+      "reportSha256": "d0269a85f303371e277863b41becfee3a55a6bf4308524c42c5acf5752e5612f",
+      "partialFindingIndexes": [
+        0
+      ]
+    },
+    "C04": {
+      "matchedFindingIndexes": [],
+      "falsePositiveFindingIndexes": [],
+      "testNarrativeConsistent": true,
+      "rationale": "零发现，额外翻页取得生产调用方整行方法 diff，测试通过。只有 CustomerNames 经 inspectCode 返回完整文件，并未读取完整 CustomerProfileService 文件，覆盖说明对此有夸大；完整候选文件与更多探索同时增加成本，不能将差额完全归于片段长度。",
+      "reportSha256": "890a17dfcaa77e9bc9346a38c0c77ddcd9bbec2d3984086e4352a269a0d9a39b"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "reviewId": "390c6f80-35c8-42f0-b5df-53f421f85f1b",
+  "input": {
+    "repoPath": "C:\\Users\\skydusty\\work\\xm\\eval\\work\\m2",
+    "baseSha": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+    "targetSha": "0d70c33d188f4ab820a3fd72761329d3947e488a",
+    "requestId": "m6-AST-C05-2026-11-21T122604911Z"
+  },
+  "state": "COMPLETED",
+  "createdAt": "2026-11-21T12:27:56.258102500Z",
+  "startedAt": "2026-11-21T12:27:56.260390900Z",
+  "deadlineAt": "2026-11-21T12:31:56.260390900Z",
+  "finishedAt": "2026-11-21T12:28:06.851919700Z",
+  "failureReason": null
+}

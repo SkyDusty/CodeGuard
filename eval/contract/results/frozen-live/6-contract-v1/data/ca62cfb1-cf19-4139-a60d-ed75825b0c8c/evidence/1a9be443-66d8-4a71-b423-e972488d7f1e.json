@@ -1,0 +1,1 @@
+{"evidenceId":"1a9be443-66d8-4a71-b423-e972488d7f1e","side":"TARGET","commit":"725e2a75376f742ee44cfe7dad88e571fb040fb9","path":"src/main/java/example/LeasePolicy.java","blobId":"48d9bdb57126c26c295281dca1dd87afe428ee79","startLine":1,"endLine":6,"snippet":"package example;\nclass LeasePolicy {\n    int leaseSeconds() {\n        return 30;\n    }\n}","truncated":false}

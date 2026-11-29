@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "reason": "",
+  "model": "qwen3.6-plus",
+  "responseModel": "qwen3.6-plus",
+  "requests": 1,
+  "elapsedMillis": 2865,
+  "payloadBytes": 1970,
+  "usage": {
+    "input": 631,
+    "output": 133,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 764,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "stop",
+  "report": {
+    "summary": "变更仅涉及布尔表达式中操作数顺序的调整（从 `amount >= 100` 改为 `100 <= amount`）。在 Java 中，对于基本数值类型或不可变包装类型，这两种写法在语义和运行时行为上是完全等价的。未发现逻辑错误或副作用风险。",
+    "findings": [],
+    "coverageNote": "审查仅限于提供的单行代码变更。未查看方法的完整上下文（如变量 `amount` 的类型定义、空值处理或调用链），但基于当前可见的语法结构，该变更是安全的风格调整。"
+  },
+  "rawText": "{\n  \"summary\": \"变更仅涉及布尔表达式中操作数顺序的调整（从 `amount >= 100` 改为 `100 <= amount`）。在 Java 中，对于基本数值类型或不可变包装类型，这两种写法在语义和运行时行为上是完全等价的。未发现逻辑错误或副作用风险。\",\n  \"findings\": [],\n  \"coverageNote\": \"审查仅限于提供的单行代码变更。未查看方法的完整上下文（如变量 `amount` 的类型定义、空值处理或调用链），但基于当前可见的语法结构，该变更是安全的风格调整。\"\n}",
+  "trace": [
+    {
+      "event": "model_payload",
+      "bytes": 1970
+    },
+    {
+      "event": "model_http_response",
+      "httpStatus": 200
+    }
+  ],
+  "initialSummarySha256": "17f15fa43a1584b555d1a6166f2cde8b38658de6f84ddca0027260ec16309d7c"
+}

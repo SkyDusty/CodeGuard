@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "reason": "",
+  "model": "qwen3.6-plus",
+  "responseModel": "qwen3.6-plus",
+  "requests": 1,
+  "elapsedMillis": 5233,
+  "payloadBytes": 1983,
+  "usage": {
+    "input": 617,
+    "output": 256,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 873,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "stop",
+  "report": {
+    "summary": "方法重命名可能导致外部调用方编译失败或运行时反射调用失效。由于缺乏完整上下文，无法确认该方法是否为公共 API 或仅内部使用。",
+    "findings": [
+      {
+        "title": "公共/受保护方法重命名可能破坏 API 兼容性",
+        "severity": "MEDIUM",
+        "description": "方法名从 `displayName` 更改为 `labelForCustomer`。如果此方法是 public 或 protected，且被其他类、模块或外部系统通过静态引用或反射调用，这将导致编译错误或 NoSuchMethodException。即使它是包私有（package-private）或 private，如果存在同一包内的调用者或反射用法，也会产生风险。",
+        "path": "src/main/java/example/CustomerNames.java",
+        "side": "TARGET",
+        "startLine": 4,
+        "endLine": 4
+      }
+    ],
+    "coverageNote": "未提供类的访问修饰符（public/class）、方法的访问修饰符（public/private/protected）、以及项目中对该方法的所有调用点。无法判断是否存在反射调用、序列化依赖或外部 API 契约。"
+  },
+  "rawText": "{\n  \"summary\": \"方法重命名可能导致外部调用方编译失败或运行时反射调用失效。由于缺乏完整上下文，无法确认该方法是否为公共 API 或仅内部使用。\",\n  \"findings\": [\n    {\n      \"title\": \"公共/受保护方法重命名可能破坏 API 兼容性\",\n      \"severity\": \"MEDIUM\",\n      \"description\": \"方法名从 `displayName` 更改为 `labelForCustomer`。如果此方法是 public 或 protected，且被其他类、模块或外部系统通过静态引用或反射调用，这将导致编译错误或 NoSuchMethodException。即使它是包私有（package-private）或 private，如果存在同一包内的调用者或反射用法，也会产生风险。\",\n      \"path\": \"src/main/java/example/CustomerNames.java\",\n      \"side\": \"TARGET\",\n      \"startLine\": 4,\n      \"endLine\": 4\n    }\n  ],\n  \"coverageNote\": \"未提供类的访问修饰符（public/class）、方法的访问修饰符（public/private/protected）、以及项目中对该方法的所有调用点。无法判断是否存在反射调用、序列化依赖或外部 API 契约。\"\n}",
+  "trace": [
+    {
+      "event": "model_payload",
+      "bytes": 1983
+    },
+    {
+      "event": "model_http_response",
+      "httpStatus": 200
+    }
+  ],
+  "initialSummarySha256": "e5c10cb4572fbb0fd048280fc2304ad4192d5d5643ba35090f91e0fb9bee39a2"
+}

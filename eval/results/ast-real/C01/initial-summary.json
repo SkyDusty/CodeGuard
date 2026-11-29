@@ -1,0 +1,41 @@
+{
+  "baseCommit": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+  "targetCommit": "f670468194f98320d3843126e4ac89235a03d74d",
+  "totalHunks": 3,
+  "nextCursor": 1,
+  "skippedSnapshotEntries": 0,
+  "change": {
+    "type": "MODIFY",
+    "path": "src/main/java/example/DiscountPolicy.java",
+    "baseRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "targetRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "base": {
+      "evidenceId": "4e398f55-6720-46c9-a69e-347697c9171c",
+      "side": "BASE",
+      "commit": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+      "path": "src/main/java/example/DiscountPolicy.java",
+      "blobId": "7a1c6c0718ef8de844d6c5785c97301092616ee3",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return amount >= 100;",
+      "truncated": false
+    },
+    "target": {
+      "evidenceId": "ec30a58d-3049-48fa-ba3e-efcebe693414",
+      "side": "TARGET",
+      "commit": "f670468194f98320d3843126e4ac89235a03d74d",
+      "path": "src/main/java/example/DiscountPolicy.java",
+      "blobId": "5e4875ad1a9882ad25f574e92e9e6be82329d35d",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return amount > 100;",
+      "truncated": false
+    }
+  }
+}

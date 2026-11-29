@@ -1,0 +1,1 @@
+{"evidenceId":"4533d7e3-8ce9-4a2d-beb1-0ed6acfda0c4","side":"BASE","commit":"7b16930e5a42fd4bbb4d4973d549590a1c074ac5","path":"src/main/java/example/TimeoutPolicy.java","blobId":"725e43b27fffc49f84662fa9e2f7540208290b38","startLine":1,"endLine":6,"snippet":"package example;\nclass TimeoutPolicy {\n    int defaultSeconds() {\n        return 5;\n    }\n}","truncated":false}

@@ -1,0 +1,776 @@
+{
+  "note": "自动统计为执行事实；语义判分为 Codex 辅助草案仍待项目作者确认。缺失判分不能算正确。",
+  "rows": [
+    {
+      "key": "1-m6-v1/C03",
+      "id": "C03",
+      "strategy": "m6-v1",
+      "completed": true,
+      "split": "development",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "6fe85ba3310e92a87e26b0dacf7481e86263d96459f37fe80879cebb6737d1a0",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\1-m6-v1\\runs\\C03\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "inspectCode",
+        "inspectCode",
+        "submitReview"
+      ],
+      "requests": 7,
+      "toolCalls": 7,
+      "inputTokens": 21204,
+      "outputTokens": 790,
+      "elapsedMillis": 21748,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 21204,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 6,
+      "evidenceMatches": 6,
+      "sourcePaths": [
+        "src/main/java/example/ReservationPolicy.java",
+        "src/main/java/example/ReservationService.java"
+      ]
+    },
+    {
+      "key": "2-contract-v1/C03",
+      "id": "C03",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "development",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "e9d5bd9211e2902c656030dc9735304d340ba813615c3fc75a957ac2f5b97d16",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\2-contract-v1\\runs\\C03\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "findReferences",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 9,
+      "toolCalls": 9,
+      "inputTokens": 32407,
+      "outputTokens": 976,
+      "elapsedMillis": 26313,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 32407,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 5,
+      "evidenceMatches": 5,
+      "sourcePaths": [
+        "src/main/java/example/ReservationPolicy.java",
+        "src/main/java/example/ReservationService.java"
+      ]
+    },
+    {
+      "key": "3-m6-v1/C03",
+      "id": "C03",
+      "strategy": "m6-v1",
+      "completed": true,
+      "split": "development",
+      "keySourceCoverage": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "reportSha256": "ee59f9f7a0286d4f7adfc38ae8ad2accce446c38d1c4bcec010015782fe6ca05",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\3-m6-v1\\runs\\C03\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 4,
+      "toolCalls": 4,
+      "inputTokens": 10600,
+      "outputTokens": 577,
+      "elapsedMillis": 15485,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 10600,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 4,
+      "evidenceMatches": 4,
+      "sourcePaths": [
+        "src/main/java/example/ReservationPolicy.java"
+      ]
+    },
+    {
+      "key": "4-contract-v1/C03",
+      "id": "C03",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "development",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "b7a9b80e865134c029b4db1433a70790f2a5210b73338bbdb3e75259fd74044f",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\4-contract-v1\\runs\\C03\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "searchEvidence",
+        "searchEvidence",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 10,
+      "toolCalls": 10,
+      "inputTokens": 37173,
+      "outputTokens": 993,
+      "elapsedMillis": 27551,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 37173,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 5,
+      "evidenceMatches": 5,
+      "sourcePaths": [
+        "src/main/java/example/ReservationPolicy.java",
+        "src/main/java/example/ReservationService.java"
+      ]
+    },
+    {
+      "key": "5-m6-v1/C07",
+      "id": "C07",
+      "strategy": "m6-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "reportSha256": "9beca9bb0ab5d9e9f0f3a541794e27b38724a7292a9f3df761b11c8d2478a99c",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\5-m6-v1\\runs\\C07\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 4,
+      "toolCalls": 4,
+      "inputTokens": 10648,
+      "outputTokens": 576,
+      "elapsedMillis": 14808,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 10648,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 4,
+      "evidenceMatches": 4,
+      "sourcePaths": [
+        "src/main/java/example/CapacityPolicy.java"
+      ]
+    },
+    {
+      "key": "5-m6-v1/C08",
+      "id": "C08",
+      "strategy": "m6-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "reportSha256": "a1445c3c9525552d32344df2f7721e974870a8496954705712639256ceccf266",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\5-m6-v1\\runs\\C08\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 4,
+      "toolCalls": 4,
+      "inputTokens": 10579,
+      "outputTokens": 623,
+      "elapsedMillis": 15206,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 10579,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 4,
+      "evidenceMatches": 4,
+      "sourcePaths": [
+        "src/main/java/example/LabelPolicy.java"
+      ]
+    },
+    {
+      "key": "5-m6-v1/C09",
+      "id": "C09",
+      "strategy": "m6-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "reportSha256": "6c1b848f4e9284fd085af503ed20a24d06561011f80510808328cb2a82d1b91e",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\5-m6-v1\\runs\\C09\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": true,
+      "defect": false,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "submitReview"
+      ],
+      "requests": 4,
+      "toolCalls": 4,
+      "inputTokens": 10571,
+      "outputTokens": 567,
+      "elapsedMillis": 13910,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 10571,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 4,
+      "evidenceMatches": 4,
+      "sourcePaths": [
+        "src/main/java/example/TimeoutPolicy.java"
+      ]
+    },
+    {
+      "key": "5-m6-v1/C10",
+      "id": "C10",
+      "strategy": "m6-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "c01211477c5702d2ef9a58b906f03b7453ab42b773277f3677de70edd6f849fe",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\5-m6-v1\\runs\\C10\\agent\\report.json",
+      "findings": 0,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": false,
+      "tools": [
+        "getChangeSummary",
+        "inspectCode",
+        "inspectCode",
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 9,
+      "toolCalls": 9,
+      "inputTokens": 31726,
+      "outputTokens": 845,
+      "elapsedMillis": 30200,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 31726,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "ca8bc326-73c5-41fb-bd44-cf3e8720a50c",
+          "status": "PASSED",
+          "elapsedMillis": 5798
+        }
+      ],
+      "evidenceChecks": 9,
+      "evidenceMatches": 9,
+      "sourcePaths": [
+        "src/main/java/example/LeasePolicy.java",
+        "src/main/java/example/LeaseService.java",
+        "src/test/java/example/LeaseServiceTest.java"
+      ]
+    },
+    {
+      "key": "6-contract-v1/C07",
+      "id": "C07",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "b4bdf154539b5b540d4ac014af9ea6f28b7cae72d7f595644c54499849859bfd",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\6-contract-v1\\runs\\C07\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "findReferences",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 9,
+      "toolCalls": 9,
+      "inputTokens": 32380,
+      "outputTokens": 1188,
+      "elapsedMillis": 36376,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 32380,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "07fe48ac-0100-40a4-9441-46a1731b760f",
+          "status": "TEST_FAILED",
+          "elapsedMillis": 5236
+        }
+      ],
+      "evidenceChecks": 6,
+      "evidenceMatches": 6,
+      "sourcePaths": [
+        "src/main/java/example/CapacityPolicy.java",
+        "src/main/java/example/CapacityService.java",
+        "src/test/java/example/CapacityServiceTest.java"
+      ]
+    },
+    {
+      "key": "6-contract-v1/C08",
+      "id": "C08",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "791c6cfc391a585451a91e4fda2f5b1847182a4e53b867a89597f7caca2b401d",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\6-contract-v1\\runs\\C08\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 7,
+      "toolCalls": 7,
+      "inputTokens": 24114,
+      "outputTokens": 884,
+      "elapsedMillis": 27782,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 24114,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "b652b163-8722-4bcd-b697-2f6b273c6d60",
+          "status": "TEST_FAILED",
+          "elapsedMillis": 5667
+        }
+      ],
+      "evidenceChecks": 5,
+      "evidenceMatches": 5,
+      "sourcePaths": [
+        "src/main/java/example/LabelPolicy.java",
+        "src/main/java/example/LabelService.java"
+      ]
+    },
+    {
+      "key": "6-contract-v1/C09",
+      "id": "C09",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "1df7b48e4df44e48a20dc87c789fddb3e61bb96ae3983fd23a986d5b96c2691f",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\6-contract-v1\\runs\\C09\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": true,
+      "defect": false,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "inspectCode",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 9,
+      "toolCalls": 9,
+      "inputTokens": 32630,
+      "outputTokens": 1206,
+      "elapsedMillis": 39348,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 32630,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "bee06984-f0d1-43b5-a465-217372a2274c",
+          "status": "PASSED",
+          "elapsedMillis": 5957
+        }
+      ],
+      "evidenceChecks": 6,
+      "evidenceMatches": 6,
+      "sourcePaths": [
+        "src/main/java/example/ClientSettings.java",
+        "src/main/java/example/TimeoutPolicy.java",
+        "src/test/java/example/ClientSettingsTest.java"
+      ]
+    },
+    {
+      "key": "6-contract-v1/C10",
+      "id": "C10",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "frozen-evaluation",
+      "keySourceCoverage": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "reportSha256": "f7deddbf7a4e3a6ef94b64aec9d33ce6de8217fb07d21c1b6d19c2cc667c7a93",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\6-contract-v1\\runs\\C10\\agent\\report.json",
+      "findings": 0,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": false,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "searchEvidence",
+        "inspectCode",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 11,
+      "toolCalls": 11,
+      "inputTokens": 40282,
+      "outputTokens": 969,
+      "elapsedMillis": 33974,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 40282,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "c0bc2a1d-70a0-453c-8144-706ced49fa59",
+          "status": "PASSED",
+          "elapsedMillis": 6036
+        }
+      ],
+      "evidenceChecks": 6,
+      "evidenceMatches": 6,
+      "sourcePaths": [
+        "src/main/java/example/LeasePolicy.java",
+        "src/main/java/example/LeaseService.java",
+        "src/test/java/example/LeaseServiceTest.java"
+      ]
+    },
+    {
+      "key": "7-contract-v1/C01",
+      "id": "C01",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "regression",
+      "keySourceCoverage": null,
+      "reportSha256": "3c5bfc0f0580289898e026c5e757b4c8a5c671d3d20ca9fe9f59f11d42ee90eb",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\7-contract-v1\\runs\\C01\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "findReferences",
+        "searchEvidence",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 9,
+      "toolCalls": 9,
+      "inputTokens": 32427,
+      "outputTokens": 1282,
+      "elapsedMillis": 37263,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 32427,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "4bcb3c3e-482e-4434-b4e5-47ddd2af0e7d",
+          "status": "TEST_FAILED",
+          "elapsedMillis": 5581
+        }
+      ],
+      "evidenceChecks": 6,
+      "evidenceMatches": 6,
+      "sourcePaths": [
+        "src/main/java/example/CheckoutService.java",
+        "src/main/java/example/DiscountPolicy.java",
+        "src/test/java/example/DiscountPolicyTest.java"
+      ]
+    },
+    {
+      "key": "7-contract-v1/C02",
+      "id": "C02",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "regression",
+      "keySourceCoverage": null,
+      "reportSha256": "d7f3e314fcdb8a096023d0b7e1dbcdffcc67c6dc31ad243f843d7caeeeb424e2",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\7-contract-v1\\runs\\C02\\agent\\report.json",
+      "findings": 1,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": true,
+      "falsePositive": false,
+      "defect": true,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "findReferences",
+        "inspectCode",
+        "findReferences",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 10,
+      "toolCalls": 10,
+      "inputTokens": 40870,
+      "outputTokens": 1315,
+      "elapsedMillis": 37563,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 40870,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "c070208a-0f98-4c8b-943f-5242b516787d",
+          "status": "TEST_FAILED",
+          "elapsedMillis": 4982
+        }
+      ],
+      "evidenceChecks": 7,
+      "evidenceMatches": 7,
+      "sourcePaths": [
+        "src/main/java/example/CustomerNames.java",
+        "src/main/java/example/CustomerProfileService.java",
+        "src/test/java/example/CustomerNamesTest.java"
+      ]
+    },
+    {
+      "key": "7-contract-v1/C04",
+      "id": "C04",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "regression",
+      "keySourceCoverage": null,
+      "reportSha256": "0793bc7930bb139c5cda2e8144dacda75b71f42aae821e18622c2e926a4d41a4",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\7-contract-v1\\runs\\C04\\agent\\report.json",
+      "findings": 0,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": false,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "searchEvidence",
+        "inspectCode",
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "runVerification",
+        "submitReview"
+      ],
+      "requests": 10,
+      "toolCalls": 10,
+      "inputTokens": 43571,
+      "outputTokens": 978,
+      "elapsedMillis": 33293,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 43571,
+      "failure": "",
+      "verifications": [
+        {
+          "id": "0f08fd12-821f-42ac-b8a1-705c704d070f",
+          "status": "PASSED",
+          "elapsedMillis": 5778
+        }
+      ],
+      "evidenceChecks": 7,
+      "evidenceMatches": 7,
+      "sourcePaths": [
+        "src/main/java/example/CustomerNames.java",
+        "src/main/java/example/CustomerProfileService.java",
+        "src/test/java/example/CustomerNamesTest.java"
+      ]
+    },
+    {
+      "key": "7-contract-v1/C05",
+      "id": "C05",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "regression",
+      "keySourceCoverage": null,
+      "reportSha256": "ab7b9cabba102f2b0dfdaa83cd801749f454f7cf71bd0b747e8218453f73b009",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\7-contract-v1\\runs\\C05\\agent\\report.json",
+      "findings": 0,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": false,
+      "tools": [
+        "inspectCode",
+        "inspectCode",
+        "submitReview"
+      ],
+      "requests": 3,
+      "toolCalls": 3,
+      "inputTokens": 9158,
+      "outputTokens": 399,
+      "elapsedMillis": 10193,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 9158,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 4,
+      "evidenceMatches": 4,
+      "sourcePaths": [
+        "src/main/java/example/DiscountPolicy.java"
+      ]
+    },
+    {
+      "key": "7-contract-v1/C06",
+      "id": "C06",
+      "strategy": "contract-v1",
+      "completed": true,
+      "split": "regression",
+      "keySourceCoverage": null,
+      "reportSha256": "e4795a58f5e785105dad85bc5a86a3c02da38ffac07476352d47a04920412dec",
+      "report": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\7-contract-v1\\runs\\C06\\agent\\report.json",
+      "findings": 0,
+      "semanticReviewed": true,
+      "authorConfirmed": false,
+      "detected": false,
+      "falsePositive": false,
+      "defect": false,
+      "tools": [
+        "inspectCode",
+        "searchEvidence",
+        "inspectCode",
+        "inspectCode",
+        "submitReview"
+      ],
+      "requests": 5,
+      "toolCalls": 5,
+      "inputTokens": 17558,
+      "outputTokens": 635,
+      "elapsedMillis": 17075,
+      "costIncomplete": false,
+      "observedInputTokenLowerBound": 17558,
+      "failure": "",
+      "verifications": [],
+      "evidenceChecks": 5,
+      "evidenceMatches": 5,
+      "sourcePaths": [
+        "src/main/java/example/CustomerNames.java",
+        "src/test/java/example/CustomerNamesTest.java"
+      ]
+    }
+  ]
+}

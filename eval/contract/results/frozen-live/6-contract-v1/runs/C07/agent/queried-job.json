@@ -1,0 +1,15 @@
+{
+  "reviewId": "8490c494-da3b-49f7-8dbe-7c5ae1159e19",
+  "input": {
+    "repoPath": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\work\\repo",
+    "baseSha": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+    "targetSha": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+    "requestId": "m6-AST-C07-2026-11-21T122340194Z"
+  },
+  "state": "COMPLETED",
+  "createdAt": "2026-11-21T12:23:40.236456500Z",
+  "startedAt": "2026-11-21T12:23:40.248482400Z",
+  "deadlineAt": "2026-11-21T12:27:40.248482400Z",
+  "finishedAt": "2026-11-21T12:24:17.548435100Z",
+  "failureReason": null
+}

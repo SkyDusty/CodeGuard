@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!pom.xml
+!settings.xml
+!run-tests.sh
+!src/
+!src/**

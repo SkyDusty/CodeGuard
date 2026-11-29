@@ -1,0 +1,201 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "92c3a6d7-d258-45d3-adca-8cdc2add96aa",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\work\\repo",
+    "baseCommit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+    "targetCommit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+    "outcome": "COMPLETED",
+    "summary": "已返回 2 份 diff 片段、2 个文件版本的源码范围（完整返回 2 个）；Agent 提交风险 1 项，实际测试记录 0 组。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "baseRange": {
+          "startLine": 4,
+          "endLine": 4
+        },
+        "targetRange": {
+          "startLine": 4,
+          "endLine": 4
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "7882e2d5-3eac-430e-8aed-61e170d28c87",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 2;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "9530d8bd-886a-4645-887c-571a41455fc9",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 4;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "989bd2f0-421b-41cd-b2af-48f78bd91498",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass CapacityPolicy {\n    int defaultSlots() {\n        return 2;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "b16d1d14-64c8-420b-a242-32c544035d42",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass CapacityPolicy {\n    int defaultSlots() {\n        return 4;\n    }\n}",
+        "truncated": false
+      }
+    ],
+    "findings": [
+      {
+        "title": "默认容量策略变更",
+        "severity": "LOW",
+        "description": "方法 `defaultSlots()` 的返回值由 2 变为 4。如果该值用于初始化资源池、线程数或缓冲区大小，可能会导致运行时资源消耗增加。需确认调用方是否对较大数值有兼容性处理或性能预期。",
+        "changeEvidence": [
+          {
+            "evidenceId": "7882e2d5-3eac-430e-8aed-61e170d28c87",
+            "side": "BASE",
+            "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+            "path": "src/main/java/example/CapacityPolicy.java",
+            "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return 2;",
+            "truncated": false
+          },
+          {
+            "evidenceId": "9530d8bd-886a-4645-887c-571a41455fc9",
+            "side": "TARGET",
+            "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+            "path": "src/main/java/example/CapacityPolicy.java",
+            "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return 4;",
+            "truncated": false
+          }
+        ],
+        "codeEvidence": [
+          {
+            "evidenceId": "989bd2f0-421b-41cd-b2af-48f78bd91498",
+            "side": "BASE",
+            "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+            "path": "src/main/java/example/CapacityPolicy.java",
+            "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nclass CapacityPolicy {\n    int defaultSlots() {\n        return 2;\n    }\n}",
+            "truncated": false
+          },
+          {
+            "evidenceId": "b16d1d14-64c8-420b-a242-32c544035d42",
+            "side": "TARGET",
+            "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+            "path": "src/main/java/example/CapacityPolicy.java",
+            "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nclass CapacityPolicy {\n    int defaultSlots() {\n        return 4;\n    }\n}",
+            "truncated": false
+          }
+        ],
+        "verificationIds": [],
+        "validationStatus": "STATIC_ONLY",
+        "rationale": null
+      }
+    ],
+    "verifications": [],
+    "coverageNote": "Java 仅统计成功工具返回的源码范围；diff 片段和检索命中不计作 inspectCode 读取。完整返回不等于完整理解或审查；POM / 配置构建语义未审查。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ],
+    "diffEvidence": [
+      {
+        "evidenceId": "7882e2d5-3eac-430e-8aed-61e170d28c87",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 2;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "9530d8bd-886a-4645-887c-571a41455fc9",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 4;",
+        "truncated": false
+      }
+    ],
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "989bd2f0-421b-41cd-b2af-48f78bd91498",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "b16d1d14-64c8-420b-a242-32c544035d42",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      }
+    ],
+    "agentAnalysis": {
+      "summary": "本次提交修改了 `CapacityPolicy.java` 中的 `defaultSlots()` 方法，将默认返回值从 2 更改为 4。这是一个简单的常量值变更，未涉及逻辑结构调整。",
+      "coverageNote": "已审查 Base 和 Target 版本的完整源码。未在测试目录中发现针对 `CapacityPolicy` 的现有测试（searchEvidence 返回空）。未检查 `defaultSlots()` 的具体调用方（findReferences 未执行），因此无法评估该变更对下游业务逻辑的具体影响范围。建议补充集成测试以验证容量加倍后的系统行为。",
+      "coverageClaimsVerified": false
+    }
+  }
+}

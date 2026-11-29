@@ -1,0 +1,115 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "8062fa0a-2d73-4910-9320-18da7eb965f0",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\work\\m2",
+    "baseCommit": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+    "targetCommit": "0d70c33d188f4ab820a3fd72761329d3947e488a",
+    "outcome": "COMPLETED",
+    "summary": "本次变更将 `DiscountPolicy.eligible` 方法中的条件判断从 `amount >= 100` 修改为 `100 <= amount`。经静态代码审查，两者在 Java 语义下完全等价，均为判断金额是否大于或等于 100。现有测试 `DiscountPolicyTest.includesThreshold` 验证了边界值 100 的情况，且在 Target 版本中运行通过。未发现行为风险。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "baseRange": {
+          "startLine": 4,
+          "endLine": 4
+        },
+        "targetRange": {
+          "startLine": 4,
+          "endLine": 4
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "0f1b7ae2-9324-4e63-a8a5-6e6900cbe035",
+        "side": "BASE",
+        "commit": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "blobId": "7a1c6c0718ef8de844d6c5785c97301092616ee3",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return amount >= 100;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "10a09c7a-9370-4c00-9b17-0d0106664168",
+        "side": "TARGET",
+        "commit": "0d70c33d188f4ab820a3fd72761329d3947e488a",
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "blobId": "7b86b0c6ce345beefb17bd3f8a6cb97833549c2c",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 100 <= amount;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "41f47333-3da9-4154-adb3-71451fcf836e",
+        "side": "TARGET",
+        "commit": "0d70c33d188f4ab820a3fd72761329d3947e488a",
+        "path": "src/test/java/example/DiscountPolicyTest.java",
+        "blobId": "08dd704b55db639c99303c76212acc233c82d0ed",
+        "startLine": 1,
+        "endLine": 8,
+        "snippet": "package example;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertTrue;\nclass DiscountPolicyTest {\n    @Test void includesThreshold() {\n        assertTrue(new DiscountPolicy().eligible(100));\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "43b7db49-e921-410e-ad22-3df12aa6e3f9",
+        "side": "TARGET",
+        "commit": "0d70c33d188f4ab820a3fd72761329d3947e488a",
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "blobId": "7b86b0c6ce345beefb17bd3f8a6cb97833549c2c",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass DiscountPolicy {\n    boolean eligible(int amount) {\n        return 100 <= amount;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "5bf5b83a-6e4b-4d17-adda-deb5ebcc1ace",
+        "side": "BASE",
+        "commit": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "blobId": "7a1c6c0718ef8de844d6c5785c97301092616ee3",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass DiscountPolicy {\n    boolean eligible(int amount) {\n        return amount >= 100;\n    }\n}",
+        "truncated": false
+      }
+    ],
+    "findings": [],
+    "verifications": [
+      {
+        "verificationId": "8b5d2413-e339-47ce-b38d-a4f32c88a14d",
+        "targetCommit": "0d70c33d188f4ab820a3fd72761329d3947e488a",
+        "selectedTestIds": [
+          "example.DiscountPolicyTest"
+        ],
+        "status": "PASSED",
+        "exitCode": 0,
+        "elapsedMillis": 5706,
+        "classes": [
+          {
+            "testId": "example.DiscountPolicyTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "failureSummaries": []
+          }
+        ],
+        "reason": "选中测试实际执行且全部通过",
+        "limitation": "仅运行 Target；通过只覆盖所选测试，失败不单独证明由本次提交引入"
+      }
+    ],
+    "coverageNote": "已审查变更文件 `src/main/java/example/DiscountPolicy.java` 的 Base 和 Target 源码。已检查并运行相关的单元测试 `src/test/java/example/DiscountPolicyTest.java`。未检查该方法在其他地方的调用情况，但鉴于变更仅为表达式语法的等价重写，不影响外部行为。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "baseCommit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+  "targetCommit": "1e144cb833391c149c0e9f3505142f3ef52ae9de",
+  "totalHunks": 1,
+  "nextCursor": null,
+  "skippedSnapshotEntries": 0,
+  "change": {
+    "type": "MODIFY",
+    "path": "src/main/java/example/TimeoutPolicy.java",
+    "baseRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "targetRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "base": {
+      "evidenceId": "715a97b9-d7f6-4efa-ae19-c685d9491267",
+      "side": "BASE",
+      "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+      "path": "src/main/java/example/TimeoutPolicy.java",
+      "blobId": "725e43b27fffc49f84662fa9e2f7540208290b38",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return 5;",
+      "truncated": false
+    },
+    "target": {
+      "evidenceId": "974a7f73-0001-4f27-91b4-c782d082a47d",
+      "side": "TARGET",
+      "commit": "1e144cb833391c149c0e9f3505142f3ef52ae9de",
+      "path": "src/main/java/example/TimeoutPolicy.java",
+      "blobId": "df3d93f366f5a539945fe03f0b8cc3134b5fbce4",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return 0;",
+      "truncated": false
+    }
+  }
+}

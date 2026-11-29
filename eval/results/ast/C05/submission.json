@@ -1,0 +1,7 @@
+{
+  "status": 400,
+  "body": {
+    "message": "需要本机仓库、完整提交 SHA 和 1—128 位 requestId",
+    "error": "INVALID_ARGUMENTS"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "reason": "",
+  "model": "qwen3.6-plus",
+  "responseModel": "qwen3.6-plus",
+  "requests": 1,
+  "elapsedMillis": 6056,
+  "payloadBytes": 1966,
+  "usage": {
+    "input": 631,
+    "output": 281,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 912,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "stop",
+  "report": {
+    "summary": "变更将折扣资格的阈值判断从“大于等于 100”修改为“严格大于 100”。这会导致金额为 100 的订单不再满足折扣条件，属于业务逻辑的行为变更，可能影响用户预期或营销活动的合规性。",
+    "findings": [
+      {
+        "title": "折扣阈值逻辑变更导致边界值行为改变",
+        "severity": "MEDIUM",
+        "description": "代码将 `amount >= 100` 修改为 `amount > 100`。机制上，这改变了谓词的边界包含性。影响是：当交易金额恰好为 100 时，原本返回 true（适用折扣），现在返回 false（不适用折扣）。若此变更未经过产品确认，可能导致客户投诉或收入计算差异。",
+        "path": "src/main/java/example/DiscountPolicy.java",
+        "side": "TARGET",
+        "startLine": 4,
+        "endLine": 4
+      }
+    ],
+    "coverageNote": "仅审查了提供的单行变更片段。未查看调用方上下文、单元测试覆盖率、以及是否有其他相关联的常量定义或配置项同步更新。无法确认此变更是否为预期的业务规则调整。"
+  },
+  "rawText": "{\n  \"summary\": \"变更将折扣资格的阈值判断从“大于等于 100”修改为“严格大于 100”。这会导致金额为 100 的订单不再满足折扣条件，属于业务逻辑的行为变更，可能影响用户预期或营销活动的合规性。\",\n  \"findings\": [\n    {\n      \"title\": \"折扣阈值逻辑变更导致边界值行为改变\",\n      \"severity\": \"MEDIUM\",\n      \"description\": \"代码将 `amount >= 100` 修改为 `amount > 100`。机制上，这改变了谓词的边界包含性。影响是：当交易金额恰好为 100 时，原本返回 true（适用折扣），现在返回 false（不适用折扣）。若此变更未经过产品确认，可能导致客户投诉或收入计算差异。\",\n      \"path\": \"src/main/java/example/DiscountPolicy.java\",\n      \"side\": \"TARGET\",\n      \"startLine\": 4,\n      \"endLine\": 4\n    }\n  ],\n  \"coverageNote\": \"仅审查了提供的单行变更片段。未查看调用方上下文、单元测试覆盖率、以及是否有其他相关联的常量定义或配置项同步更新。无法确认此变更是否为预期的业务规则调整。\"\n}",
+  "trace": [
+    {
+      "event": "model_payload",
+      "bytes": 1966
+    },
+    {
+      "event": "model_http_response",
+      "httpStatus": 200
+    }
+  ],
+  "initialSummarySha256": "3bfe9637e8afe2a8d4b17f8892376bb8496d5dba287b1793a223fbf2c097c764"
+}

@@ -1,0 +1,41 @@
+{
+  "baseCommit": "d8beef332276335e1e98619247652032fba3c3bc",
+  "targetCommit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+  "totalHunks": 1,
+  "nextCursor": null,
+  "skippedSnapshotEntries": 0,
+  "change": {
+    "type": "MODIFY",
+    "path": "src/main/java/example/ReservationPolicy.java",
+    "baseRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "targetRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "base": {
+      "evidenceId": "582f4580-18dd-4ba4-8ade-cf5f3f77eef6",
+      "side": "BASE",
+      "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+      "path": "src/main/java/example/ReservationPolicy.java",
+      "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return 15;",
+      "truncated": false
+    },
+    "target": {
+      "evidenceId": "e5daf8b6-1e6a-430f-ab2d-786565955fa7",
+      "side": "TARGET",
+      "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+      "path": "src/main/java/example/ReservationPolicy.java",
+      "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return 0;",
+      "truncated": false
+    }
+  }
+}

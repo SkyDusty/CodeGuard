@@ -1,0 +1,7 @@
+{
+  "C03": [{"path":"src/main/java/example/ReservationPolicy.java","startLine":3,"endLine":5},{"path":"src/main/java/example/ReservationService.java","startLine":6,"endLine":11}],
+  "C07": [{"path":"src/main/java/example/CapacityPolicy.java","startLine":3,"endLine":5},{"path":"src/main/java/example/CapacityService.java","startLine":4,"endLine":6}],
+  "C08": [{"path":"src/main/java/example/LabelPolicy.java","startLine":3,"endLine":5},{"path":"src/main/java/example/LabelService.java","startLine":4,"endLine":7}],
+  "C09": [{"path":"src/main/java/example/TimeoutPolicy.java","startLine":3,"endLine":5},{"path":"src/main/java/example/ClientSettings.java","startLine":4,"endLine":10}],
+  "C10": [{"path":"src/main/java/example/LeasePolicy.java","startLine":3,"endLine":5},{"path":"src/main/java/example/LeaseService.java","startLine":3,"endLine":5}]
+}

@@ -1,0 +1,201 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "2f7e38db-1c74-43cf-9de5-a1d52f34e3bc",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\work\\scenarios",
+    "baseCommit": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetCommit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+    "outcome": "COMPLETED",
+    "summary": "已返回 2 份 diff 片段、2 个文件版本的源码范围（完整返回 2 个）；Agent 提交风险 1 项，实际测试记录 0 组。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "baseRange": {
+          "startLine": 4,
+          "endLine": 4
+        },
+        "targetRange": {
+          "startLine": 4,
+          "endLine": 4
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "3e93e8fd-0e61-45cf-a709-2276f2cdc42e",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass ReservationPolicy {\n    int defaultHoldMinutes() {\n        return 15;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "3fdbf51a-3b73-46cf-9aaf-470344279dcd",
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass ReservationPolicy {\n    int defaultHoldMinutes() {\n        return 0;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "5fccdb4e-59ad-4253-9cc7-ad6cd0a6c26f",
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 0;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "d2bc0f92-e473-4f65-87cd-5ffdceaabc4e",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 15;",
+        "truncated": false
+      }
+    ],
+    "findings": [
+      {
+        "title": "默认保留时长被修改为 0",
+        "severity": "HIGH",
+        "description": "方法 `defaultHoldMinutes()` 的返回值由 15 变为 0。如果该值用于设置预订保留的分钟数，返回 0 可能导致预订在创建后立即失效，严重影响业务流程。",
+        "changeEvidence": [
+          {
+            "evidenceId": "d2bc0f92-e473-4f65-87cd-5ffdceaabc4e",
+            "side": "BASE",
+            "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+            "path": "src/main/java/example/ReservationPolicy.java",
+            "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return 15;",
+            "truncated": false
+          },
+          {
+            "evidenceId": "5fccdb4e-59ad-4253-9cc7-ad6cd0a6c26f",
+            "side": "TARGET",
+            "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+            "path": "src/main/java/example/ReservationPolicy.java",
+            "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return 0;",
+            "truncated": false
+          }
+        ],
+        "codeEvidence": [
+          {
+            "evidenceId": "3e93e8fd-0e61-45cf-a709-2276f2cdc42e",
+            "side": "BASE",
+            "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+            "path": "src/main/java/example/ReservationPolicy.java",
+            "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nclass ReservationPolicy {\n    int defaultHoldMinutes() {\n        return 15;\n    }\n}",
+            "truncated": false
+          },
+          {
+            "evidenceId": "3fdbf51a-3b73-46cf-9aaf-470344279dcd",
+            "side": "TARGET",
+            "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+            "path": "src/main/java/example/ReservationPolicy.java",
+            "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nclass ReservationPolicy {\n    int defaultHoldMinutes() {\n        return 0;\n    }\n}",
+            "truncated": false
+          }
+        ],
+        "verificationIds": [],
+        "validationStatus": "STATIC_ONLY",
+        "rationale": null
+      }
+    ],
+    "verifications": [],
+    "coverageNote": "Java 仅统计成功工具返回的源码范围；diff 片段和检索命中不计作 inspectCode 读取。完整返回不等于完整理解或审查；POM / 配置构建语义未审查。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ],
+    "diffEvidence": [
+      {
+        "evidenceId": "5fccdb4e-59ad-4253-9cc7-ad6cd0a6c26f",
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "fb05c6b22df30c7cd1f6a4ebad228d2612eea735",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 0;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "d2bc0f92-e473-4f65-87cd-5ffdceaabc4e",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "blobId": "5bcf28368dff91735683d56aa0745ab999054c82",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 15;",
+        "truncated": false
+      }
+    ],
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "3e93e8fd-0e61-45cf-a709-2276f2cdc42e",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+        "path": "src/main/java/example/ReservationPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "3fdbf51a-3b73-46cf-9aaf-470344279dcd",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      }
+    ],
+    "agentAnalysis": {
+      "summary": "本次提交将 `ReservationPolicy.java` 中的 `defaultHoldMinutes()` 方法返回值从 15 修改为 0。该变更显著改变了预订保留时长的默认行为，可能导致预订立即过期或无法保留。未发现针对该类的单元测试。",
+      "coverageNote": "已检查 `ReservationPolicy.java` 的完整源码。未搜索到针对 `ReservationPolicy` 的现有测试（TESTS 搜索结果为空）。未检查 `defaultHoldMinutes()` 方法的调用方，因此无法确定该变更对系统其他部分的具体影响范围。",
+      "coverageClaimsVerified": false
+    }
+  }
+}

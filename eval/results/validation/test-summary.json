@@ -1,0 +1,19 @@
+{
+  "java": {
+    "tests": 69,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "Java-回归.log"
+  },
+  "node": {
+    "tests": 10,
+    "passed": 10
+  },
+  "evaluation": {
+    "tests": 3,
+    "passed": 3
+  },
+  "truthCases": 6,
+  "truthSides": 12
+}

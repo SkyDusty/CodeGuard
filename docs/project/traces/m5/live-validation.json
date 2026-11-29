@@ -1,0 +1,86 @@
+{
+  "completedReviewId": "5017145e-9551-4cc5-88fd-d964450b4c39",
+  "interruptedReviewId": "d15d35b1-2c42-4b6f-8f78-5f418b4af15a",
+  "postHttpStatus": 202,
+  "postElapsedMillis": 288,
+  "conflictHttpStatus": 409,
+  "verifyingWhileDockerRunning": true,
+  "completedFindings": 1,
+  "completedVerifications": [
+    {
+      "verificationId": "0b575953-0126-4450-8fb0-553afc861fb8",
+      "targetCommit": "f670468194f98320d3843126e4ac89235a03d74d",
+      "selectedTestIds": [
+        "example.DiscountPolicyTest"
+      ],
+      "status": "TEST_FAILED",
+      "exitCode": 1,
+      "elapsedMillis": 6284,
+      "classes": [
+        {
+          "testId": "example.DiscountPolicyTest",
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "failureSummaries": [
+            "includesThreshold: expected: <true> but was: <false>"
+          ]
+        }
+      ],
+      "reason": "选中测试的 XML 记录了失败",
+      "limitation": "仅运行 Target；通过只覆盖所选测试，失败不单独证明由本次提交引入"
+    }
+  ],
+  "idLookupCount": 6,
+  "beforeRestartState": "VERIFYING",
+  "afterRestartState": "FAILED",
+  "afterRestartReason": "INTERRUPTED",
+  "lateToolHttpStatus": 409,
+  "recovery": {
+    "reviewId": "d15d35b1-2c42-4b6f-8f78-5f418b4af15a",
+    "at": "2026-11-11T06:24:22.225745600Z",
+    "containers": [
+      {
+        "container": "codeguard-6f711bd5-5b6b-4bcb-939e-8c05f5b5b92a",
+        "record": "6f711bd5-5b6b-4bcb-939e-8c05f5b5b92a.json",
+        "result": "REMOVED"
+      }
+    ],
+    "node": "ABSENT"
+  },
+  "events": [
+    {
+      "at": "2026-11-11T06:23:32.2555279Z",
+      "reviewId": "5017145e-9551-4cc5-88fd-d964450b4c39",
+      "state": "ANALYZING"
+    },
+    {
+      "at": "2026-11-11T06:23:45.9309724Z",
+      "reviewId": "5017145e-9551-4cc5-88fd-d964450b4c39",
+      "state": "VERIFYING"
+    },
+    {
+      "at": "2026-11-11T06:23:52.1975080Z",
+      "reviewId": "5017145e-9551-4cc5-88fd-d964450b4c39",
+      "state": "ANALYZING"
+    },
+    {
+      "at": "2026-11-11T06:24:03.8706642Z",
+      "reviewId": "5017145e-9551-4cc5-88fd-d964450b4c39",
+      "state": "COMPLETED"
+    },
+    {
+      "at": "2026-11-11T06:24:18.8195619Z",
+      "reviewId": "d15d35b1-2c42-4b6f-8f78-5f418b4af15a",
+      "state": "VERIFYING",
+      "container": "codeguard-6f711bd5-5b6b-4bcb-939e-8c05f5b5b92a"
+    },
+    {
+      "at": "2026-11-11T06:24:22.6269136Z",
+      "reviewId": "d15d35b1-2c42-4b6f-8f78-5f418b4af15a",
+      "state": "FAILED",
+      "reason": "INTERRUPTED"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "2becede1-6713-4cde-a9c2-f9cd7e8d9047",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\work\\scenarios",
+    "baseCommit": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetCommit": "a90e4c3064b07e93560441a3e42e409256151495",
+    "outcome": "COMPLETED",
+    "summary": "本次提交修改了 `CustomerNames.displayName` 方法，移除了对输入参数 `raw` 的 null 检查（`raw == null ||`）。在 Base 版本中，null 输入会被安全处理并返回 \"guest\"；而在 Target 版本中，直接调用 `raw.isBlank()` 会在输入为 null 时抛出 `NullPointerException`。现有测试 `CustomerNamesTest.nullUsesGuest` 明确期望 null 输入返回 \"guest\"，验证结果显示该测试在 Target 版本中因 NPE 而报错。这是一个明显的行为回归风险。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/main/java/example/CustomerNames.java",
+        "baseRange": {
+          "startLine": 5,
+          "endLine": 5
+        },
+        "targetRange": {
+          "startLine": 5,
+          "endLine": 5
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "06be5007-0ba6-4179-bade-71a40909559c",
+        "side": "TARGET",
+        "commit": "a90e4c3064b07e93560441a3e42e409256151495",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "blobId": "03f1852ec797057e2c997a769ae371e9887b8256",
+        "startLine": 1,
+        "endLine": 8,
+        "snippet": "package example;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass CustomerNamesTest {\n    @Test void nullUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(null)); }\n    @Test void blankUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(\"  \")); }\n    @Test void trimsValue() { assertEquals(\"Ada\", new CustomerNames().displayName(\" Ada \")); }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "38bdf219-d19a-4b89-a0bf-075029d77460",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/CustomerNames.java",
+        "blobId": "5348af2224339f2d52d2dc645c214771934b8965",
+        "startLine": 5,
+        "endLine": 5,
+        "snippet": "        if (raw == null || raw.isBlank()) return \"guest\";",
+        "truncated": false
+      },
+      {
+        "evidenceId": "3e7c7bc3-7f81-457d-bf94-70bb7e102daf",
+        "side": "TARGET",
+        "commit": "a90e4c3064b07e93560441a3e42e409256151495",
+        "path": "src/main/java/example/CustomerNames.java",
+        "blobId": "35e2c757b3a6a7b8121c57f89ae31b58d87b26f6",
+        "startLine": 1,
+        "endLine": 20,
+        "snippet": "package example;\nimport java.util.Locale;\nclass CustomerNames {\n    String displayName(String raw) {\n        if (raw.isBlank()) return \"guest\";\n        return raw.trim();\n    }\n    String initials(String first, String last) {\n        return firstLetter(first) + firstLetter(last);\n    }\n    private String firstLetter(String value) {\n        if (value == null || value.isBlank()) return \"\";\n        return value.trim().substring(0, 1).toUpperCase(Locale.ROOT);\n    }\n    String maskedEmail(String email) {\n        if (email == null) return \"\";\n        int at = email.indexOf('@');\n        if (at < 1) return \"\";\n        return email.substring(0, 1) + \"***\" + email.substring(at);\n    }",
+        "truncated": false
+      },
+      {
+        "evidenceId": "8150129e-f66b-4a9a-b9b3-b5fe8631062a",
+        "side": "TARGET",
+        "commit": "a90e4c3064b07e93560441a3e42e409256151495",
+        "path": "src/main/java/example/CustomerNames.java",
+        "blobId": "35e2c757b3a6a7b8121c57f89ae31b58d87b26f6",
+        "startLine": 5,
+        "endLine": 5,
+        "snippet": "        if (raw.isBlank()) return \"guest\";",
+        "truncated": false
+      },
+      {
+        "evidenceId": "9640db39-2c85-4d4c-b29b-cb619c3e1dee",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/main/java/example/CustomerNames.java",
+        "blobId": "5348af2224339f2d52d2dc645c214771934b8965",
+        "startLine": 1,
+        "endLine": 20,
+        "snippet": "package example;\nimport java.util.Locale;\nclass CustomerNames {\n    String displayName(String raw) {\n        if (raw == null || raw.isBlank()) return \"guest\";\n        return raw.trim();\n    }\n    String initials(String first, String last) {\n        return firstLetter(first) + firstLetter(last);\n    }\n    private String firstLetter(String value) {\n        if (value == null || value.isBlank()) return \"\";\n        return value.trim().substring(0, 1).toUpperCase(Locale.ROOT);\n    }\n    String maskedEmail(String email) {\n        if (email == null) return \"\";\n        int at = email.indexOf('@');\n        if (at < 1) return \"\";\n        return email.substring(0, 1) + \"***\" + email.substring(at);\n    }",
+        "truncated": false
+      }
+    ],
+    "findings": [
+      {
+        "title": "移除 null 检查导致 NullPointerException",
+        "severity": "HIGH",
+        "description": "在 `displayName` 方法中移除了 `raw == null` 检查。当传入 null 时，Target 代码执行 `raw.isBlank()` 会抛出 NullPointerException，而 Base 代码会返回 \"guest\"。这破坏了原有的空值安全契约，并导致现有单元测试失败。",
+        "changeEvidence": [
+          {
+            "evidenceId": "8150129e-f66b-4a9a-b9b3-b5fe8631062a",
+            "side": "TARGET",
+            "commit": "a90e4c3064b07e93560441a3e42e409256151495",
+            "path": "src/main/java/example/CustomerNames.java",
+            "blobId": "35e2c757b3a6a7b8121c57f89ae31b58d87b26f6",
+            "startLine": 5,
+            "endLine": 5,
+            "snippet": "        if (raw.isBlank()) return \"guest\";",
+            "truncated": false
+          }
+        ],
+        "codeEvidence": [
+          {
+            "evidenceId": "3e7c7bc3-7f81-457d-bf94-70bb7e102daf",
+            "side": "TARGET",
+            "commit": "a90e4c3064b07e93560441a3e42e409256151495",
+            "path": "src/main/java/example/CustomerNames.java",
+            "blobId": "35e2c757b3a6a7b8121c57f89ae31b58d87b26f6",
+            "startLine": 1,
+            "endLine": 20,
+            "snippet": "package example;\nimport java.util.Locale;\nclass CustomerNames {\n    String displayName(String raw) {\n        if (raw.isBlank()) return \"guest\";\n        return raw.trim();\n    }\n    String initials(String first, String last) {\n        return firstLetter(first) + firstLetter(last);\n    }\n    private String firstLetter(String value) {\n        if (value == null || value.isBlank()) return \"\";\n        return value.trim().substring(0, 1).toUpperCase(Locale.ROOT);\n    }\n    String maskedEmail(String email) {\n        if (email == null) return \"\";\n        int at = email.indexOf('@');\n        if (at < 1) return \"\";\n        return email.substring(0, 1) + \"***\" + email.substring(at);\n    }",
+            "truncated": false
+          }
+        ],
+        "verificationIds": [
+          "20160370-3961-420d-9dfe-7d3ff5a6d7bb"
+        ],
+        "validationStatus": "TEST_FAILURE_OBSERVED"
+      }
+    ],
+    "verifications": [
+      {
+        "verificationId": "20160370-3961-420d-9dfe-7d3ff5a6d7bb",
+        "targetCommit": "a90e4c3064b07e93560441a3e42e409256151495",
+        "selectedTestIds": [
+          "example.CustomerNamesTest"
+        ],
+        "status": "TEST_FAILED",
+        "exitCode": 1,
+        "elapsedMillis": 5873,
+        "classes": [
+          {
+            "testId": "example.CustomerNamesTest",
+            "tests": 3,
+            "failures": 0,
+            "errors": 1,
+            "skipped": 0,
+            "failureSummaries": [
+              "nullUsesGuest: Cannot invoke \"String.isBlank()\" because \"raw\" is null"
+            ]
+          }
+        ],
+        "reason": "选中测试的 XML 记录了失败",
+        "limitation": "仅运行 Target；通过只覆盖所选测试，失败不单独证明由本次提交引入"
+      }
+    ],
+    "coverageNote": "已审查 `CustomerNames.java` 的完整上下文及变更行。已搜索并运行了相关的单元测试类 `CustomerNamesTest`。验证结果显示 `nullUsesGuest` 测试失败，证实了行为差异。未检查 `displayName` 方法在其他非测试源码中的调用情况（未使用 findReferences），因此无法评估对生产环境其他模块的具体影响范围，但基于单元测试的失败和公共方法的语义变化，判定为高风险。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ]
+  }
+}

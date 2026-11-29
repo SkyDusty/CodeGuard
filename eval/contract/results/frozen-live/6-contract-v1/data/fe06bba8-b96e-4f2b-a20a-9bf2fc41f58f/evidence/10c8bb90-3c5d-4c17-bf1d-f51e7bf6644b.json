@@ -1,0 +1,1 @@
+{"evidenceId":"10c8bb90-3c5d-4c17-bf1d-f51e7bf6644b","side":"TARGET","commit":"27429310fe35c7994b080fceecb9940604576e4c","path":"src/main/java/example/LabelPolicy.java","blobId":"3cd8cf045d7caa535243a315e8fc5fe6fa8b9238","startLine":1,"endLine":6,"snippet":"package example;\nclass LabelPolicy {\n    String fallback() {\n        return null;\n    }\n}","truncated":false}

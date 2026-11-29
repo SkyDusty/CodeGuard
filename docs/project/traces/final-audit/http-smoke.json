@@ -1,0 +1,11 @@
+{
+  "historicStateAfterRestart": "COMPLETED",
+  "reportOutcome": "NO_JAVA_CHANGES",
+  "reviewId": "0aebccdd-018b-49e7-b58d-6788ce26f61c",
+  "postStatus": 202,
+  "repeatSameId": true,
+  "invalidTokenStatus": 401,
+  "state": "COMPLETED",
+  "scenario": "equal commits HTTP smoke; no model requests or test execution",
+  "conflictStatus": 409
+}

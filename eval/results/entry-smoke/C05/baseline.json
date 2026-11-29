@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "reason": "",
+  "model": "qwen3.6-plus",
+  "responseModel": "qwen3.6-plus",
+  "requests": 1,
+  "elapsedMillis": 4069,
+  "payloadBytes": 1970,
+  "usage": {
+    "input": 631,
+    "output": 169,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 800,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "stopReason": "stop",
+  "report": {
+    "summary": "变更将折扣资格判断从 'amount >= 100' 修改为 '100 <= amount'。在 Java 中，对于原始数值类型（如 int, double）或正确实现 Comparable 的 Number 对象，这两种表达式在语义上是完全等价的。因此，该变更属于风格或重构性质，不引入行为风险。",
+    "findings": [],
+    "coverageNote": "审查仅基于提供的单行代码片段。未查看方法的完整签名、amount 变量的具体类型（是否为 BigDecimal 或其他自定义类型）以及调用上下文。如果 amount 是可能抛出异常的非标准类型，或者存在自动装箱/拆箱的边界情况，潜在影响无法完全排除，但在标准 Java 数值比较下风险为零。"
+  },
+  "rawText": "{\n  \"summary\": \"变更将折扣资格判断从 'amount >= 100' 修改为 '100 <= amount'。在 Java 中，对于原始数值类型（如 int, double）或正确实现 Comparable 的 Number 对象，这两种表达式在语义上是完全等价的。因此，该变更属于风格或重构性质，不引入行为风险。\",\n  \"findings\": [],\n  \"coverageNote\": \"审查仅基于提供的单行代码片段。未查看方法的完整签名、amount 变量的具体类型（是否为 BigDecimal 或其他自定义类型）以及调用上下文。如果 amount 是可能抛出异常的非标准类型，或者存在自动装箱/拆箱的边界情况，潜在影响无法完全排除，但在标准 Java 数值比较下风险为零。\"\n}",
+  "trace": [
+    {
+      "event": "model_payload",
+      "bytes": 1970
+    },
+    {
+      "event": "model_http_response",
+      "httpStatus": 200
+    }
+  ],
+  "initialSummarySha256": "17f15fa43a1584b555d1a6166f2cde8b38658de6f84ddca0027260ec16309d7c"
+}

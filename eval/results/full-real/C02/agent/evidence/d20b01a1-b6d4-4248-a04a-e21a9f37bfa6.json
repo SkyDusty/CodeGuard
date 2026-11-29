@@ -1,0 +1,1 @@
+{"evidenceId":"d20b01a1-b6d4-4248-a04a-e21a9f37bfa6","side":"BASE","commit":"d8beef332276335e1e98619247652032fba3c3bc","path":"src/main/java/example/CustomerNames.java","blobId":"5348af2224339f2d52d2dc645c214771934b8965","startLine":5,"endLine":5,"snippet":"        if (raw == null || raw.isBlank()) return \"guest\";","truncated":false}

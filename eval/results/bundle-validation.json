@@ -1,0 +1,20 @@
+[
+  {
+    "bundle": "m2",
+    "cases": [
+      "C01",
+      "C05"
+    ],
+    "valid": true
+  },
+  {
+    "bundle": "scenarios",
+    "cases": [
+      "C02",
+      "C03",
+      "C04",
+      "C06"
+    ],
+    "valid": true
+  }
+]

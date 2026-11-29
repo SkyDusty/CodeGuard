@@ -1,0 +1,1 @@
+{"evidenceId":"a0a79c28-bb7d-4e4b-bf32-a40a0abcd9b6","side":"BASE","commit":"d8beef332276335e1e98619247652032fba3c3bc","path":"src/main/java/example/ReservationPolicy.java","blobId":"5bcf28368dff91735683d56aa0745ab999054c82","startLine":4,"endLine":4,"snippet":"        return 15;","truncated":false}

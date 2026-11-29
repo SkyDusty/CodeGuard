@@ -1,0 +1,376 @@
+{
+  "verificationMode": "本次不重跑付费模型；独立核对已存原始记录、Git对象、计数和哈希。语义结果仍是Codex辅助复核，非独立人工确认。",
+  "runs": {
+    "ast-real": [
+      {
+        "id": "C01",
+        "inputTokens": 17431,
+        "outputTokens": 978,
+        "requests": 6,
+        "toolCalls": 6,
+        "evidence": 5,
+        "verifications": 1,
+        "elapsedMillis": 28766,
+        "dockerMillis": 5802,
+        "findings": 1,
+        "strictDetected": true,
+        "falsePositive": false,
+        "baseline": {
+          "input": 631,
+          "output": 281,
+          "strictDetected": true,
+          "falsePositive": false
+        },
+        "toolPath": [
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "inspectCode",
+          "runVerification",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      },
+      {
+        "id": "C02",
+        "inputTokens": 18968,
+        "outputTokens": 894,
+        "requests": 6,
+        "toolCalls": 6,
+        "evidence": 5,
+        "verifications": 1,
+        "elapsedMillis": 27587,
+        "dockerMillis": 5873,
+        "findings": 1,
+        "strictDetected": true,
+        "falsePositive": false,
+        "baseline": {
+          "input": 643,
+          "output": 187,
+          "strictDetected": true,
+          "falsePositive": false
+        },
+        "toolPath": [
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "inspectCode",
+          "runVerification",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      },
+      {
+        "id": "C03",
+        "inputTokens": 10512,
+        "outputTokens": 648,
+        "requests": 4,
+        "toolCalls": 4,
+        "evidence": 4,
+        "verifications": 0,
+        "elapsedMillis": 17159,
+        "dockerMillis": 0,
+        "findings": 1,
+        "strictDetected": false,
+        "falsePositive": false,
+        "baseline": {
+          "input": 609,
+          "output": 262,
+          "strictDetected": false,
+          "falsePositive": false
+        },
+        "toolPath": [
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      },
+      {
+        "id": "C04",
+        "inputTokens": 20824,
+        "outputTokens": 916,
+        "requests": 6,
+        "toolCalls": 6,
+        "evidence": 5,
+        "verifications": 1,
+        "elapsedMillis": 27898,
+        "dockerMillis": 6123,
+        "findings": 0,
+        "strictDetected": false,
+        "falsePositive": false,
+        "baseline": {
+          "input": 617,
+          "output": 256,
+          "strictDetected": false,
+          "falsePositive": true
+        },
+        "toolPath": [
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "inspectCode",
+          "runVerification",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      },
+      {
+        "id": "C05",
+        "inputTokens": 17383,
+        "outputTokens": 662,
+        "requests": 6,
+        "toolCalls": 6,
+        "evidence": 5,
+        "verifications": 1,
+        "elapsedMillis": 22539,
+        "dockerMillis": 5706,
+        "findings": 0,
+        "strictDetected": false,
+        "falsePositive": false,
+        "baseline": {
+          "input": 631,
+          "output": 133,
+          "strictDetected": false,
+          "falsePositive": false
+        },
+        "toolPath": [
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "inspectCode",
+          "runVerification",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      },
+      {
+        "id": "C06",
+        "inputTokens": 18817,
+        "outputTokens": 854,
+        "requests": 6,
+        "toolCalls": 6,
+        "evidence": 4,
+        "verifications": 1,
+        "elapsedMillis": 26412,
+        "dockerMillis": 6038,
+        "findings": 0,
+        "strictDetected": false,
+        "falsePositive": false,
+        "baseline": {
+          "input": 753,
+          "output": 149,
+          "strictDetected": false,
+          "falsePositive": false
+        },
+        "toolPath": [
+          "inspectCode",
+          "searchEvidence",
+          "inspectCode",
+          "searchEvidence",
+          "runVerification",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      }
+    ],
+    "full-real": [
+      {
+        "id": "C02",
+        "inputTokens": 23093,
+        "outputTokens": 944,
+        "requests": 6,
+        "toolCalls": 6,
+        "evidence": 5,
+        "verifications": 1,
+        "elapsedMillis": 28724,
+        "dockerMillis": 5847,
+        "findings": 1,
+        "strictDetected": true,
+        "falsePositive": false,
+        "baseline": null,
+        "toolPath": [
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "inspectCode",
+          "runVerification",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      },
+      {
+        "id": "C03",
+        "inputTokens": 10534,
+        "outputTokens": 623,
+        "requests": 4,
+        "toolCalls": 4,
+        "evidence": 4,
+        "verifications": 0,
+        "elapsedMillis": 13972,
+        "dockerMillis": 0,
+        "findings": 1,
+        "strictDetected": false,
+        "falsePositive": false,
+        "baseline": null,
+        "toolPath": [
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      },
+      {
+        "id": "C04",
+        "inputTokens": 29152,
+        "outputTokens": 716,
+        "requests": 7,
+        "toolCalls": 7,
+        "evidence": 8,
+        "verifications": 1,
+        "elapsedMillis": 25603,
+        "dockerMillis": 5806,
+        "findings": 0,
+        "strictDetected": false,
+        "falsePositive": false,
+        "baseline": null,
+        "toolPath": [
+          "getChangeSummary",
+          "getChangeSummary",
+          "inspectCode",
+          "inspectCode",
+          "searchEvidence",
+          "runVerification",
+          "submitReview"
+        ],
+        "methodSymbolsReturned": 0,
+        "allInspectStartLineOne": true
+      }
+    ]
+  },
+  "context": {
+    "cases": [
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "astInput": 50304,
+    "fullInput": 62779,
+    "relativeInputDifference": 0.19871294541168225,
+    "astOutput": 2458,
+    "fullOutput": 2283,
+    "astElapsedMillis": 72644,
+    "fullElapsedMillis": 68299,
+    "astRequests": 16,
+    "fullRequests": 17,
+    "allFromFileStart": true
+  },
+  "truth": [
+    {
+      "id": "C01",
+      "side": "base",
+      "status": "PASSED",
+      "tests": 1,
+      "failures": 0,
+      "verificationId": "08bd33a3-a507-49a7-8d46-1905ea4f9e43"
+    },
+    {
+      "id": "C01",
+      "side": "target",
+      "status": "TEST_FAILED",
+      "tests": 1,
+      "failures": 1,
+      "verificationId": "ce96b57a-c405-4c38-b8cd-d17baf47fcc4"
+    },
+    {
+      "id": "C02",
+      "side": "base",
+      "status": "PASSED",
+      "tests": 3,
+      "failures": 0,
+      "verificationId": "2df95bf2-57d7-43e0-a06c-189a0b533661"
+    },
+    {
+      "id": "C02",
+      "side": "target",
+      "status": "TEST_FAILED",
+      "tests": 3,
+      "failures": 1,
+      "verificationId": "10bfb4c1-61cc-4d08-ba65-c322795a3ab6"
+    },
+    {
+      "id": "C03",
+      "side": "base",
+      "status": "PASSED",
+      "tests": 3,
+      "failures": 0,
+      "verificationId": "c28dba25-f8ca-40c5-b3ee-ce5e6d4552dc"
+    },
+    {
+      "id": "C03",
+      "side": "target",
+      "status": "PASSED",
+      "tests": 3,
+      "failures": 0,
+      "verificationId": "9f71e39d-0704-468e-90d7-a498c31a8b15"
+    },
+    {
+      "id": "C04",
+      "side": "base",
+      "status": "PASSED",
+      "tests": 3,
+      "failures": 0,
+      "verificationId": "54af5f34-0042-4c68-b7fb-929ec1ee74e6"
+    },
+    {
+      "id": "C04",
+      "side": "target",
+      "status": "PASSED",
+      "tests": 3,
+      "failures": 0,
+      "verificationId": "f0608df2-3a66-4c2b-ae66-721685c0a537"
+    },
+    {
+      "id": "C05",
+      "side": "base",
+      "status": "PASSED",
+      "tests": 1,
+      "failures": 0,
+      "verificationId": "17039fdc-372e-4c3e-884f-02b8f5145acc"
+    },
+    {
+      "id": "C05",
+      "side": "target",
+      "status": "PASSED",
+      "tests": 1,
+      "failures": 0,
+      "verificationId": "5fc285f6-0451-4555-b0ae-562f5c36e8fd"
+    },
+    {
+      "id": "C06",
+      "side": "base",
+      "status": "PASSED",
+      "tests": 3,
+      "failures": 0,
+      "verificationId": "f6191a77-e779-419e-92ca-82b3e5e0c7bf"
+    },
+    {
+      "id": "C06",
+      "side": "target",
+      "status": "PASSED",
+      "tests": 3,
+      "failures": 0,
+      "verificationId": "ab8d5a5e-f4e9-4750-a44b-2017b9f45170"
+    }
+  ]
+}

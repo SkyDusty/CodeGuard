@@ -1,0 +1,12 @@
+[
+  {
+    "strategy": "m6-v1",
+    "cases": "C03",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\pilot-live\\1-m6-v1"
+  },
+  {
+    "strategy": "contract-v1",
+    "cases": "C03",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\pilot-live\\2-contract-v1"
+  }
+]

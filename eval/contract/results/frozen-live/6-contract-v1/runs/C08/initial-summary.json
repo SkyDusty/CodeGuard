@@ -1,0 +1,41 @@
+{
+  "baseCommit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+  "targetCommit": "27429310fe35c7994b080fceecb9940604576e4c",
+  "totalHunks": 1,
+  "nextCursor": null,
+  "skippedSnapshotEntries": 0,
+  "change": {
+    "type": "MODIFY",
+    "path": "src/main/java/example/LabelPolicy.java",
+    "baseRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "targetRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "base": {
+      "evidenceId": "da53d2da-df22-4248-a3ab-8f658839c2d1",
+      "side": "BASE",
+      "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+      "path": "src/main/java/example/LabelPolicy.java",
+      "blobId": "07e6f92b486036cafaba006af171ef41ded2f923",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return \"guest\";",
+      "truncated": false
+    },
+    "target": {
+      "evidenceId": "e817c071-952f-4531-8f71-36a490af8c3d",
+      "side": "TARGET",
+      "commit": "27429310fe35c7994b080fceecb9940604576e4c",
+      "path": "src/main/java/example/LabelPolicy.java",
+      "blobId": "3cd8cf045d7caa535243a315e8fc5fe6fa8b9238",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "        return null;",
+      "truncated": false
+    }
+  }
+}

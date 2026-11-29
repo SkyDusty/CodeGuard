@@ -1,0 +1,15 @@
+{
+  "reviewId": "3c5ec9e5-99e0-4311-9b49-ed03e622cd7f",
+  "input": {
+    "repoPath": "C:\\Users\\skydusty\\work\\xm\\eval\\work\\scenarios",
+    "baseSha": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetSha": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+    "requestId": "m6-AST-C03-2026-11-21T122126855Z"
+  },
+  "state": "COMPLETED",
+  "createdAt": "2026-11-21T12:21:26.903092600Z",
+  "startedAt": "2026-11-21T12:21:26.917876700Z",
+  "deadlineAt": "2026-11-21T12:25:26.917876700Z",
+  "finishedAt": "2026-11-21T12:21:43.297420200Z",
+  "failureReason": null
+}

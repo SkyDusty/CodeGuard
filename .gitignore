@@ -1,0 +1,22 @@
+# ---- 构建产物与运行时 ----
+backend/target/
+agent-runtime/node_modules/
+agent-runtime/dist/
+.maven-repository/
+*.log
+*.err
+*.pid
+
+# ---- 评测运行时目录（fixtures / results 保留，工作目录与临时服务目录不提交）----
+eval/work/
+eval/work-restored/
+eval/service-ast/
+eval/service-full/
+eval/replay-check/
+eval/replay-manifest/
+eval/contract/work/
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
+tmp/

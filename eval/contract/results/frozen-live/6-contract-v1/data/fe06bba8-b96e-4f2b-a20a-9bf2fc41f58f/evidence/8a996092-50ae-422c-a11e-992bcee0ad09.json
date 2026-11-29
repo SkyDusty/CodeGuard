@@ -1,0 +1,1 @@
+{"evidenceId":"8a996092-50ae-422c-a11e-992bcee0ad09","side":"BASE","commit":"7b16930e5a42fd4bbb4d4973d549590a1c074ac5","path":"src/main/java/example/LabelPolicy.java","blobId":"07e6f92b486036cafaba006af171ef41ded2f923","startLine":1,"endLine":6,"snippet":"package example;\nclass LabelPolicy {\n    String fallback() {\n        return \"guest\";\n    }\n}","truncated":false}

@@ -1,0 +1,1 @@
+{"evidenceId":"37e1c88a-7e2e-44a7-997d-7e4e7b83c247","side":"TARGET","commit":"ab5793c88aeb6807d4fc96dbfe7540f239d2719a","path":"src/main/java/example/CustomerProfileService.java","blobId":"6dd48175b9b9e547510d2e1ab5eb055d12fab9a5","startLine":3,"endLine":3,"snippet":"    String label(String raw) { return new CustomerNames().labelForCustomer(raw); }","truncated":false}

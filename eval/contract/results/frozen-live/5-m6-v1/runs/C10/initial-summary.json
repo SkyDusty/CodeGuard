@@ -1,0 +1,41 @@
+{
+  "baseCommit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+  "targetCommit": "725e2a75376f742ee44cfe7dad88e571fb040fb9",
+  "totalHunks": 2,
+  "nextCursor": 1,
+  "skippedSnapshotEntries": 0,
+  "change": {
+    "type": "MODIFY",
+    "path": "src/main/java/example/LeasePolicy.java",
+    "baseRange": {
+      "startLine": 3,
+      "endLine": 3
+    },
+    "targetRange": {
+      "startLine": 3,
+      "endLine": 3
+    },
+    "base": {
+      "evidenceId": "cafb1490-c2ab-482d-a9bb-e2b27afee09c",
+      "side": "BASE",
+      "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+      "path": "src/main/java/example/LeasePolicy.java",
+      "blobId": "97199ee8b3d64afcdc005b3d6fce9fd449fa2968",
+      "startLine": 3,
+      "endLine": 3,
+      "snippet": "    int ttlSeconds() {",
+      "truncated": false
+    },
+    "target": {
+      "evidenceId": "619bd3b2-3f4d-4241-9b0b-90e8d45afba5",
+      "side": "TARGET",
+      "commit": "725e2a75376f742ee44cfe7dad88e571fb040fb9",
+      "path": "src/main/java/example/LeasePolicy.java",
+      "blobId": "48d9bdb57126c26c295281dca1dd87afe428ee79",
+      "startLine": 3,
+      "endLine": 3,
+      "snippet": "    int leaseSeconds() {",
+      "truncated": false
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C01",
+    "repo": "eval/work/m2",
+    "bundle": "eval/fixtures/m2.bundle",
+    "baseSha": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+    "targetSha": "f670468194f98320d3843126e4ac89235a03d74d",
+    "split": "development"
+  },
+  {
+    "id": "C02",
+    "repo": "eval/work/scenarios",
+    "bundle": "eval/fixtures/scenarios.bundle",
+    "baseSha": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetSha": "a90e4c3064b07e93560441a3e42e409256151495",
+    "split": "evaluation"
+  },
+  {
+    "id": "C03",
+    "repo": "eval/work/scenarios",
+    "bundle": "eval/fixtures/scenarios.bundle",
+    "baseSha": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetSha": "6d1d23c02f4e8bb7bd4bdb72677c1910785b29c8",
+    "split": "evaluation"
+  },
+  {
+    "id": "C04",
+    "repo": "eval/work/scenarios",
+    "bundle": "eval/fixtures/scenarios.bundle",
+    "baseSha": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetSha": "ab5793c88aeb6807d4fc96dbfe7540f239d2719a",
+    "split": "evaluation"
+  },
+  {
+    "id": "C05",
+    "repo": "eval/work/m2",
+    "bundle": "eval/fixtures/m2.bundle",
+    "baseSha": "a94695d4ea50e518f9a73a777df652ae8a1daa7a",
+    "targetSha": "0d70c33d188f4ab820a3fd72761329d3947e488a",
+    "split": "development"
+  },
+  {
+    "id": "C06",
+    "repo": "eval/work/scenarios",
+    "bundle": "eval/fixtures/scenarios.bundle",
+    "baseSha": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetSha": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+    "split": "evaluation"
+  }
+]

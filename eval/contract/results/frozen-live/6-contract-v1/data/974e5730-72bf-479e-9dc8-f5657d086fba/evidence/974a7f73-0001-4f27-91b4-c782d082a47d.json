@@ -1,0 +1,1 @@
+{"evidenceId":"974a7f73-0001-4f27-91b4-c782d082a47d","side":"TARGET","commit":"1e144cb833391c149c0e9f3505142f3ef52ae9de","path":"src/main/java/example/TimeoutPolicy.java","blobId":"df3d93f366f5a539945fe03f0b8cc3134b5fbce4","startLine":4,"endLine":4,"snippet":"        return 0;","truncated":false}

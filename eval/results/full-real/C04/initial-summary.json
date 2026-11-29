@@ -1,0 +1,41 @@
+{
+  "baseCommit": "d8beef332276335e1e98619247652032fba3c3bc",
+  "targetCommit": "ab5793c88aeb6807d4fc96dbfe7540f239d2719a",
+  "totalHunks": 3,
+  "nextCursor": 1,
+  "skippedSnapshotEntries": 0,
+  "change": {
+    "type": "MODIFY",
+    "path": "src/main/java/example/CustomerNames.java",
+    "baseRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "targetRange": {
+      "startLine": 4,
+      "endLine": 4
+    },
+    "base": {
+      "evidenceId": "4ddda1f3-c3d5-4303-a052-8e44128e8924",
+      "side": "BASE",
+      "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+      "path": "src/main/java/example/CustomerNames.java",
+      "blobId": "5348af2224339f2d52d2dc645c214771934b8965",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "    String displayName(String raw) {",
+      "truncated": false
+    },
+    "target": {
+      "evidenceId": "30a934fb-e722-4ade-bca8-6c68ac8104f7",
+      "side": "TARGET",
+      "commit": "ab5793c88aeb6807d4fc96dbfe7540f239d2719a",
+      "path": "src/main/java/example/CustomerNames.java",
+      "blobId": "3aebb6537c50ab4b44b8ff33d2558e633ffd9a8c",
+      "startLine": 4,
+      "endLine": 4,
+      "snippet": "    String labelForCustomer(String raw) {",
+      "truncated": false
+    }
+  }
+}

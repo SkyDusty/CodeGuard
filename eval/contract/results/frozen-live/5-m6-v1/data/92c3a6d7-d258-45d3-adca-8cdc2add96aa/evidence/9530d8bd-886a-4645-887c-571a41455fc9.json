@@ -1,0 +1,1 @@
+{"evidenceId":"9530d8bd-886a-4645-887c-571a41455fc9","side":"TARGET","commit":"bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d","path":"src/main/java/example/CapacityPolicy.java","blobId":"2d0cc78d3e5550e4e2bf2652353676e2d39641f8","startLine":4,"endLine":4,"snippet":"        return 4;","truncated":false}

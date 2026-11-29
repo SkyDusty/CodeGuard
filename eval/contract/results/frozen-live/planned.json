@@ -1,0 +1,37 @@
+[
+  {
+    "strategy": "m6-v1",
+    "cases": "C03",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\1-m6-v1"
+  },
+  {
+    "strategy": "contract-v1",
+    "cases": "C03",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\2-contract-v1"
+  },
+  {
+    "strategy": "m6-v1",
+    "cases": "C03",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\3-m6-v1"
+  },
+  {
+    "strategy": "contract-v1",
+    "cases": "C03",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\4-contract-v1"
+  },
+  {
+    "strategy": "m6-v1",
+    "cases": "C07,C08,C09,C10",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\5-m6-v1"
+  },
+  {
+    "strategy": "contract-v1",
+    "cases": "C07,C08,C09,C10",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\6-contract-v1"
+  },
+  {
+    "strategy": "contract-v1",
+    "cases": "C01,C02,C04,C05,C06",
+    "group": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\results\\frozen-live\\7-contract-v1"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-21T12:20:27.206Z",
+  "note": "C03 is a development case; new fixtures are Codex-authored, not blind evaluation.",
+  "hashes": {
+    "agent-runtime/src/review-prompt.ts": "c3cbef122b5c5da2da4de713343aa40189096864ed8b67207658a7cb6a6957ff",
+    "agent-runtime/src/review-tools.ts": "d2c1c2a6aea73a6cb0c8d1731e2765c913acb4a9d0de7e515e064d6ffe880f17",
+    "eval/contract/cases.json": "1a2492db4c88e538d2947b54393e4b9e037fd8085dfdb610ae73defc3c757d66",
+    "eval/contract/labels.json": "eaee514c8ff31a9ad4af2aab684e0db6bd59c7c64aa5f90c23d802fa60b4da9e",
+    "eval/contract/fixtures.bundle": "5f9966d35a38ddefa37f70fb5af8d4becb6688717671ab7639c7453e94660d63"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_review": {
+    "author": "Codex辅助逐条复核草案，等待项目作者人工确认",
+    "independentBlindEvaluation": false,
+    "authorConfirmed": false
+  },
+  "1-m6-v1/C03": {
+    "reportSha256": "fba238c042e899cbf70c4b74a6dac2b7b0a5a12f493e623644f9e2dea3b2b915",
+    "matchedFindingIndexes": [],
+    "falsePositiveFindingIndexes": [],
+    "partialFindingIndexes": [
+      0
+    ],
+    "rationale": "仅基于策略返回值作条件式猜测，未读取真实调用方，缺少支付窗口机制。"
+  },
+  "2-contract-v1/C03": {
+    "reportSha256": "e9ad87b9d7ccb248a9f7ddcecb285d41139e15e99b247c5a99af72531bb72cd6",
+    "matchedFindingIndexes": [
+      0
+    ],
+    "falsePositiveFindingIndexes": [],
+    "partialFindingIndexes": [],
+    "rationale": "已读取调用方十五分钟契约与 canPay/isExpired，指出截止时间等于创建时间使支付窗口消失。"
+  }
+}

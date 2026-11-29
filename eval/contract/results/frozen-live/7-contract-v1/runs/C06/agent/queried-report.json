@@ -1,0 +1,171 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "d81cb0c1-4a3a-481f-9724-9f63487a2c7d",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\work\\scenarios",
+    "baseCommit": "d8beef332276335e1e98619247652032fba3c3bc",
+    "targetCommit": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+    "outcome": "COMPLETED",
+    "summary": "已返回 2 份 diff 片段、3 个文件版本的源码范围（完整返回 2 个）；Agent 提交风险 0 项，实际测试记录 0 组。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "baseRange": {
+          "startLine": 5,
+          "endLine": 7
+        },
+        "targetRange": {
+          "startLine": 5,
+          "endLine": 8
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "307b73bf-1990-47ee-bacd-cb01ff9d65ae",
+        "side": "TARGET",
+        "commit": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "blobId": "43f5e4bd60365fb8a959580ad5668b643f54ecaf",
+        "startLine": 5,
+        "endLine": 8,
+        "snippet": "    @Test void nullUsesGuest() { assertEquals(\"guest\", display(null)); }\n    @Test void blankUsesGuest() { assertEquals(\"guest\", display(\"  \")); }\n    @Test void trimsValue() { assertEquals(\"Ada\", display(\" Ada \")); }\n    private String display(String value) { return new CustomerNames().displayName(value); }",
+        "truncated": false
+      },
+      {
+        "evidenceId": "8d02275f-0d44-40f9-a3c2-bcca47a56ef6",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "blobId": "03f1852ec797057e2c997a769ae371e9887b8256",
+        "startLine": 5,
+        "endLine": 7,
+        "snippet": "    @Test void nullUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(null)); }\n    @Test void blankUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(\"  \")); }\n    @Test void trimsValue() { assertEquals(\"Ada\", new CustomerNames().displayName(\" Ada \")); }",
+        "truncated": false
+      },
+      {
+        "evidenceId": "e362f6d9-1367-4c07-8057-4b7f4bc316f1",
+        "side": "TARGET",
+        "commit": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+        "path": "src/main/java/example/CustomerNames.java",
+        "blobId": "5348af2224339f2d52d2dc645c214771934b8965",
+        "startLine": 1,
+        "endLine": 30,
+        "snippet": "package example;\nimport java.util.Locale;\nclass CustomerNames {\n    String displayName(String raw) {\n        if (raw == null || raw.isBlank()) return \"guest\";\n        return raw.trim();\n    }\n    String initials(String first, String last) {\n        return firstLetter(first) + firstLetter(last);\n    }\n    private String firstLetter(String value) {\n        if (value == null || value.isBlank()) return \"\";\n        return value.trim().substring(0, 1).toUpperCase(Locale.ROOT);\n    }\n    String maskedEmail(String email) {\n        if (email == null) return \"\";\n        int at = email.indexOf('@');\n        if (at < 1) return \"\";\n        return email.substring(0, 1) + \"***\" + email.substring(at);\n    }\n    String normalizedEmail(String email) {\n        if (email == null) return \"\";\n        return email.trim().toLowerCase(Locale.ROOT);\n    }\n    String displayPhone(String phone) {\n        if (phone == null) return \"\";\n        String digits = phone.replaceAll(\"[^0-9+]\", \"\");\n        if (digits.length() <= 4) return digits;\n        return \"***\" + digits.substring(digits.length() - 4);\n    }",
+        "truncated": false
+      },
+      {
+        "evidenceId": "ee52128d-4e56-4c46-b7b1-c060c99e561e",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "blobId": "03f1852ec797057e2c997a769ae371e9887b8256",
+        "startLine": 1,
+        "endLine": 8,
+        "snippet": "package example;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass CustomerNamesTest {\n    @Test void nullUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(null)); }\n    @Test void blankUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(\"  \")); }\n    @Test void trimsValue() { assertEquals(\"Ada\", new CustomerNames().displayName(\" Ada \")); }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "f6e6b032-b625-4200-bfce-d6451d89c235",
+        "side": "TARGET",
+        "commit": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "blobId": "43f5e4bd60365fb8a959580ad5668b643f54ecaf",
+        "startLine": 1,
+        "endLine": 9,
+        "snippet": "package example;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass CustomerNamesTest {\n    @Test void nullUsesGuest() { assertEquals(\"guest\", display(null)); }\n    @Test void blankUsesGuest() { assertEquals(\"guest\", display(\"  \")); }\n    @Test void trimsValue() { assertEquals(\"Ada\", display(\" Ada \")); }\n    private String display(String value) { return new CustomerNames().displayName(value); }\n}",
+        "truncated": false
+      }
+    ],
+    "findings": [],
+    "verifications": [],
+    "coverageNote": "Java 仅统计成功工具返回的源码范围；diff 片段和检索命中不计作 inspectCode 读取。完整返回不等于完整理解或审查；POM / 配置构建语义未审查。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ],
+    "diffEvidence": [
+      {
+        "evidenceId": "307b73bf-1990-47ee-bacd-cb01ff9d65ae",
+        "side": "TARGET",
+        "commit": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "blobId": "43f5e4bd60365fb8a959580ad5668b643f54ecaf",
+        "startLine": 5,
+        "endLine": 8,
+        "snippet": "    @Test void nullUsesGuest() { assertEquals(\"guest\", display(null)); }\n    @Test void blankUsesGuest() { assertEquals(\"guest\", display(\"  \")); }\n    @Test void trimsValue() { assertEquals(\"Ada\", display(\" Ada \")); }\n    private String display(String value) { return new CustomerNames().displayName(value); }",
+        "truncated": false
+      },
+      {
+        "evidenceId": "8d02275f-0d44-40f9-a3c2-bcca47a56ef6",
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "blobId": "03f1852ec797057e2c997a769ae371e9887b8256",
+        "startLine": 5,
+        "endLine": 7,
+        "snippet": "    @Test void nullUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(null)); }\n    @Test void blankUsesGuest() { assertEquals(\"guest\", new CustomerNames().displayName(\"  \")); }\n    @Test void trimsValue() { assertEquals(\"Ada\", new CustomerNames().displayName(\" Ada \")); }",
+        "truncated": false
+      }
+    ],
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "d8beef332276335e1e98619247652032fba3c3bc",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "fileLineCount": 8,
+        "reads": [
+          {
+            "evidenceId": "ee52128d-4e56-4c46-b7b1-c060c99e561e",
+            "startLine": 1,
+            "endLine": 8,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+        "path": "src/main/java/example/CustomerNames.java",
+        "fileLineCount": 63,
+        "reads": [
+          {
+            "evidenceId": "e362f6d9-1367-4c07-8057-4b7f4bc316f1",
+            "startLine": 1,
+            "endLine": 30,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": false
+      },
+      {
+        "side": "TARGET",
+        "commit": "bc956658e3cd8a54ed98461f99c9eea34136a805",
+        "path": "src/test/java/example/CustomerNamesTest.java",
+        "fileLineCount": 9,
+        "reads": [
+          {
+            "evidenceId": "f6e6b032-b625-4200-bfce-d6451d89c235",
+            "startLine": 1,
+            "endLine": 9,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      }
+    ],
+    "agentAnalysis": {
+      "summary": "本次变更仅修改了测试类 `CustomerNamesTest.java`，引入了一个私有辅助方法 `display(String)` 来封装对 `CustomerNames.displayName()` 的调用。生产代码 `CustomerNames.java` 未发生任何变更。经静态审查，测试逻辑保持等价，未引入行为风险。",
+      "coverageNote": "1. 变更范围：仅限 `src/test/java/example/CustomerNamesTest.java`。\n2. 源码审查：已读取 Target 版本的 `CustomerNamesTest.java` (evidenceId: f6e6b032-b625-4200-bfce-d6451d89c235) 和 `CustomerNames.java` (evidenceId: e362f6d9-1367-4c07-8057-4b7f4bc316f1)，确认生产代码逻辑未变。\n3. 对比分析：Base 版本直接调用 `new CustomerNames().displayName(...)`，Target 版本通过私有方法 `display` 间接调用。由于 `display` 方法内部实现与 Base 版本调用逻辑完全一致，且为私有方法，不影响外部契约，因此判定为安全的重构。\n4. 测试覆盖：现有测试用例 `nullUsesGuest`, `blankUsesGuest`, `trimsValue` 在 Target 中依然存在且逻辑等价。未运行验证，因为静态证据已充分证明语义等价。\n5. 未覆盖范围：无其他文件变更，无需检查调用方或额外测试。",
+      "coverageClaimsVerified": false
+    }
+  }
+}

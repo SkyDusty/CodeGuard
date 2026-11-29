@@ -1,0 +1,276 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "8490c494-da3b-49f7-8dbe-7c5ae1159e19",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\work\\repo",
+    "baseCommit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+    "targetCommit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+    "outcome": "COMPLETED",
+    "summary": "已返回 2 份 diff 片段、4 个文件版本的源码范围（完整返回 4 个）；Agent 提交风险 1 项，实际测试记录 1 组。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "baseRange": {
+          "startLine": 4,
+          "endLine": 4
+        },
+        "targetRange": {
+          "startLine": 4,
+          "endLine": 4
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "02416d67-fe6e-44a2-bfef-d78be96006a3",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/test/java/example/CapacityServiceTest.java",
+        "blobId": "d04b880be69f2240d631a433444eb92ad7ad1af1",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass CapacityServiceTest {\n    @Test void contract() { assertTrue(new CapacityService().admitsStandardBatch()); }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "3fa0f47f-adb6-4063-b036-ec76b97d6612",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass CapacityPolicy {\n    int defaultSlots() {\n        return 2;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "50450d4f-0e25-47de-b4e9-e308766b8796",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 4;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "cebb7113-2cf6-428c-b16c-b94a802797b6",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityService.java",
+        "blobId": "ff3b9239e64400cea9058d25cad12677cdfede4f",
+        "startLine": 1,
+        "endLine": 8,
+        "snippet": "package example;\nclass CapacityService {\n    private final CapacityPolicy policy = new CapacityPolicy();\n    // Contract: the standard three-item batch must fit the ten-slot local buffer.\n    boolean admitsStandardBatch() {\n        return 3 * policy.defaultSlots() <= 10;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "d858fe2a-f0fe-44ac-b4d4-2552673f3cfa",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 2;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "df248aeb-3122-4340-8e58-5674d99c297a",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass CapacityPolicy {\n    int defaultSlots() {\n        return 4;\n    }\n}",
+        "truncated": false
+      }
+    ],
+    "findings": [
+      {
+        "title": "容量策略变更导致标准批次准入检查失败",
+        "severity": "HIGH",
+        "description": "CapacityPolicy.defaultSlots() 的默认槽位数从 2 增加到 4。CapacityService.admitsStandardBatch() 依赖此值计算 3 * defaultSlots() <= 10。变更后计算结果为 12 <= 10 (false)，而变更前为 6 <= 10 (true)。这直接违反了 CapacityService 中声明的业务契约，即标准批次应当被允许。",
+        "changeEvidence": [
+          {
+            "evidenceId": "50450d4f-0e25-47de-b4e9-e308766b8796",
+            "side": "TARGET",
+            "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+            "path": "src/main/java/example/CapacityPolicy.java",
+            "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return 4;",
+            "truncated": false
+          }
+        ],
+        "codeEvidence": [
+          {
+            "evidenceId": "cebb7113-2cf6-428c-b16c-b94a802797b6",
+            "side": "TARGET",
+            "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+            "path": "src/main/java/example/CapacityService.java",
+            "blobId": "ff3b9239e64400cea9058d25cad12677cdfede4f",
+            "startLine": 1,
+            "endLine": 8,
+            "snippet": "package example;\nclass CapacityService {\n    private final CapacityPolicy policy = new CapacityPolicy();\n    // Contract: the standard three-item batch must fit the ten-slot local buffer.\n    boolean admitsStandardBatch() {\n        return 3 * policy.defaultSlots() <= 10;\n    }\n}",
+            "truncated": false
+          },
+          {
+            "evidenceId": "02416d67-fe6e-44a2-bfef-d78be96006a3",
+            "side": "TARGET",
+            "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+            "path": "src/test/java/example/CapacityServiceTest.java",
+            "blobId": "d04b880be69f2240d631a433444eb92ad7ad1af1",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\nclass CapacityServiceTest {\n    @Test void contract() { assertTrue(new CapacityService().admitsStandardBatch()); }\n}",
+            "truncated": false
+          }
+        ],
+        "verificationIds": [
+          "07fe48ac-0100-40a4-9441-46a1731b760f"
+        ],
+        "validationStatus": "TEST_FAILURE_OBSERVED",
+        "rationale": {
+          "triggerCondition": "调用 CapacityService.admitsStandardBatch() 时，内部使用新的 defaultSlots() 返回值 4 进行计算。",
+          "expectedBehavior": "根据 CapacityService.java 第 4 行注释，标准三项目批次应适应十槽位缓冲区，方法应返回 true。",
+          "actualBehavior": "3 * 4 = 12，大于 10，方法返回 false。Target 版本的单元测试 CapacityServiceTest.contract 验证失败。",
+          "uncertainty": "无"
+        }
+      }
+    ],
+    "verifications": [
+      {
+        "verificationId": "07fe48ac-0100-40a4-9441-46a1731b760f",
+        "targetCommit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "selectedTestIds": [
+          "example.CapacityServiceTest"
+        ],
+        "status": "TEST_FAILED",
+        "exitCode": 1,
+        "elapsedMillis": 5236,
+        "classes": [
+          {
+            "testId": "example.CapacityServiceTest",
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "failureSummaries": [
+              "contract: expected: <true> but was: <false>"
+            ]
+          }
+        ],
+        "reason": "选中测试的 XML 记录了失败",
+        "limitation": "仅运行 Target；通过只覆盖所选测试，失败不单独证明由本次提交引入"
+      }
+    ],
+    "coverageNote": "Java 仅统计成功工具返回的源码范围；diff 片段和检索命中不计作 inspectCode 读取。完整返回不等于完整理解或审查；POM / 配置构建语义未审查。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ],
+    "diffEvidence": [
+      {
+        "evidenceId": "50450d4f-0e25-47de-b4e9-e308766b8796",
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "2d0cc78d3e5550e4e2bf2652353676e2d39641f8",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 4;",
+        "truncated": false
+      },
+      {
+        "evidenceId": "d858fe2a-f0fe-44ac-b4d4-2552673f3cfa",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "blobId": "4288e1cf3cbc7b14a880d93486796f4dc0e54256",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return 2;",
+        "truncated": false
+      }
+    ],
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "3fa0f47f-adb6-4063-b036-ec76b97d6612",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "df248aeb-3122-4340-8e58-5674d99c297a",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/main/java/example/CapacityService.java",
+        "fileLineCount": 8,
+        "reads": [
+          {
+            "evidenceId": "cebb7113-2cf6-428c-b16c-b94a802797b6",
+            "startLine": 1,
+            "endLine": 8,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "bc95e0c6826e7bcfb510a7bbaa3dbd539c47304d",
+        "path": "src/test/java/example/CapacityServiceTest.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "02416d67-fe6e-44a2-bfef-d78be96006a3",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      }
+    ],
+    "agentAnalysis": {
+      "summary": "CapacityPolicy.defaultSlots() 返回值从 2 修改为 4，导致 CapacityService.admitsStandardBatch() 逻辑结果由 true 变为 false（3 * 4 = 12 > 10），违反了代码注释中声明的“标准三项目批次必须适应十槽位本地缓冲区”的契约。相关测试 CapacityServiceTest.contract 在 Target 版本运行失败。",
+      "coverageNote": "已审查所有变更文件（CapacityPolicy.java）。已检查调用方（CapacityService.java）并确认受影响逻辑。已执行相关的单元测试（CapacityServiceTest.java），测试在 Target 版本失败。未检查其他可能存在的调用方，但当前证据已足以确认契约违反。",
+      "coverageClaimsVerified": false
+    }
+  }
+}

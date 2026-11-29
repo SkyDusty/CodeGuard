@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-11-21T12:21:46.774Z",
+  "mode": "agent",
+  "variant": "AST",
+  "cases": [
+    "C03"
+  ],
+  "model": "qwen3.6-plus",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "temperature": 0,
+  "maxOutputTokens": 2048,
+  "imageId": "sha256:c642c95c81214d912ca8f5dc864a614416071cba8e372bd67e75b63174a2805a",
+  "promptVersion": "contract-v1",
+  "agentPromptSha256": "5d0e11d83619481b511a44cbd9a165fc6a217c316c665bca1de031cfd1fd1515",
+  "baselinePromptSha256": "3d3ffe9f12c671d38e3393d529d13cafd2788661fa52b3a4de0d6b718cf3c402",
+  "questionSha256": "1ef92bf7c42d27cc1d8ec4d7a2717557570020d37df04a061a57eb85b6961440",
+  "lockSha256": "6a458d7bd01f58fabe85e8d95f736e596126a016dcccf8980046a70f273d8cb2",
+  "bundles": {
+    "eval/fixtures/scenarios.bundle": "98ae27a699ad497b2e7eae0743217a4e97fd1db2e62b52ed66805bd4bc0d42c4"
+  },
+  "results": [
+    {
+      "id": "C03",
+      "recorded": true,
+      "model": "qwen3.6-plus",
+      "budgets": {
+        "maxModelRequests": 16,
+        "maxToolCalls": 24,
+        "taskSeconds": 240
+      },
+      "agentCompleted": true
+    }
+  ],
+  "endedAt": "2026-11-21T12:22:16.040Z"
+}

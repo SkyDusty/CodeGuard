@@ -1,0 +1,51 @@
+{
+  "_review": "Codex authored fixtures; author semantic confirmation pending. Not independent blind evaluation.",
+  "C07": {
+    "defect": true,
+    "mechanism": "Default slots 2 to 4 makes three-item batch require 12 slots; ten-slot buffer rejects the required standard batch.",
+    "tests": [
+      "example.CapacityServiceTest"
+    ],
+    "targetStatus": "TEST_FAILED",
+    "keyPaths": [
+      "CapacityPolicy.java",
+      "CapacityService.java"
+    ]
+  },
+  "C08": {
+    "defect": true,
+    "mechanism": "Fallback null reaches LabelService.render(null) and trim throws NPE, violating guest rendering contract.",
+    "tests": [
+      "example.LabelServiceTest"
+    ],
+    "targetStatus": "TEST_FAILED",
+    "keyPaths": [
+      "LabelPolicy.java",
+      "LabelService.java"
+    ]
+  },
+  "C09": {
+    "defect": false,
+    "mechanism": "The only production entry activeTimeout supplies explicit 30; default change is bypassed and zero is allowed for other explicit configuration.",
+    "tests": [
+      "example.ClientSettingsTest"
+    ],
+    "targetStatus": "PASSED",
+    "keyPaths": [
+      "TimeoutPolicy.java",
+      "ClientSettings.java"
+    ]
+  },
+  "C10": {
+    "defect": false,
+    "mechanism": "Package-private method and all usages renamed consistently; returned duration and service behavior unchanged.",
+    "tests": [
+      "example.LeaseServiceTest"
+    ],
+    "targetStatus": "PASSED",
+    "keyPaths": [
+      "LeasePolicy.java",
+      "LeaseService.java"
+    ]
+  }
+}

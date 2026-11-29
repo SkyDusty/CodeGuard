@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "path": "docs/CodeGuard-项目终审报告.md",
+      "bytes": 19729,
+      "sha256": "560d13ca2712de512b9c44f07bbf209e05033fe3bd5fbc5d774f5f97a5b5d98d"
+    },
+    {
+      "path": "docs/CodeGuard-简历亮点与证据映射.md",
+      "bytes": 12699,
+      "sha256": "3687349d5d47f23829e0139b3772209dbf52bacb7d0a066bf29b121df825550a"
+    },
+    {
+      "path": "docs/CodeGuard-源码学习路线.md",
+      "bytes": 15236,
+      "sha256": "260dac674352607e9f9b12374be3b7ad7deb72e2d9f9c3fc3ad70e73da33908d"
+    }
+  ],
+  "missingLinks": [],
+  "credentialsScan": {
+    "scanned": 13,
+    "keyPresent": true,
+    "matchingFiles": []
+  }
+}

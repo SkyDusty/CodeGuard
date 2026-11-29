@@ -1,0 +1,37 @@
+{"ts":"2026-11-21T12:28:07.631Z","event":"review_start","reviewId":"d81cb0c1-4a3a-481f-9724-9f63487a2c7d","model":"qwen3.6-plus","promptVersion":"contract-v1","promptSha256":"5d0e11d83619481b511a44cbd9a165fc6a217c316c665bca1de031cfd1fd1515","toolsSha256":"e2bef0651cafaf2a66c7db869b0b318ebfa8a41efb712fc5e247041aabc8a50d","contextMode":"AST","baseCommit":"d8beef332276335e1e98619247652032fba3c3bc","targetCommit":"bc956658e3cd8a54ed98461f99c9eea34136a805","maxModelRequests":16,"maxToolCalls":24}
+{"ts":"2026-11-21T12:28:07.634Z","event":"model_request","request":1}
+{"ts":"2026-11-21T12:28:07.772Z","event":"model_payload","request":1,"bytes":10144}
+{"ts":"2026-11-21T12:28:09.543Z","event":"model_http_response","request":1,"httpStatus":200}
+{"ts":"2026-11-21T12:28:10.813Z","event":"model_turn_end","request":1,"stopReason":"toolUse","usage":{"input":2912,"output":70,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":2982,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:28:10.813Z","event":"tool_start","name":"inspectCode","callId":"call_cff5417377dc470c8667bf10","argsSummary":"{\"side\":\"TARGET\",\"path\":\"src/test/java/example/CustomerNamesTest.java\",\"startLine\":1,\"lineCount\":20}"}
+{"ts":"2026-11-21T12:28:10.824Z","event":"tool_result","name":"inspectCode","callId":"call_cff5417377dc470c8667bf10","evidenceIds":["f6e6b032-b625-4200-bfce-d6451d89c235"],"verificationIds":[]}
+{"ts":"2026-11-21T12:28:10.824Z","event":"tool_end","name":"inspectCode","callId":"call_cff5417377dc470c8667bf10","isError":false,"elapsedMillis":8}
+{"ts":"2026-11-21T12:28:10.824Z","event":"model_request","request":2}
+{"ts":"2026-11-21T12:28:10.825Z","event":"model_payload","request":2,"bytes":11353}
+{"ts":"2026-11-21T12:28:11.837Z","event":"model_http_response","request":2,"httpStatus":200}
+{"ts":"2026-11-21T12:28:12.659Z","event":"model_turn_end","request":2,"stopReason":"toolUse","usage":{"input":3244,"output":50,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":3294,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:28:12.659Z","event":"tool_start","name":"searchEvidence","callId":"call_1d4ad033b1a84e02acbf0c8a","argsSummary":"{\"scope\":\"SOURCE\",\"query\":\"class CustomerNames\",\"limit\":1}"}
+{"ts":"2026-11-21T12:28:12.665Z","event":"tool_result","name":"searchEvidence","callId":"call_1d4ad033b1a84e02acbf0c8a","evidenceIds":[],"verificationIds":[]}
+{"ts":"2026-11-21T12:28:12.665Z","event":"tool_end","name":"searchEvidence","callId":"call_1d4ad033b1a84e02acbf0c8a","isError":false,"elapsedMillis":5}
+{"ts":"2026-11-21T12:28:12.665Z","event":"model_request","request":3}
+{"ts":"2026-11-21T12:28:12.666Z","event":"model_payload","request":3,"bytes":11775}
+{"ts":"2026-11-21T12:28:13.588Z","event":"model_http_response","request":3,"httpStatus":200}
+{"ts":"2026-11-21T12:28:14.772Z","event":"model_turn_end","request":3,"stopReason":"toolUse","usage":{"input":3341,"output":69,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":3410,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:28:14.773Z","event":"tool_start","name":"inspectCode","callId":"call_46f123be3a2545e8b53b5ce1","argsSummary":"{\"side\":\"TARGET\",\"path\":\"src/main/java/example/CustomerNames.java\",\"startLine\":1,\"lineCount\":30}"}
+{"ts":"2026-11-21T12:28:14.783Z","event":"tool_result","name":"inspectCode","callId":"call_46f123be3a2545e8b53b5ce1","evidenceIds":["e362f6d9-1367-4c07-8057-4b7f4bc316f1"],"verificationIds":[]}
+{"ts":"2026-11-21T12:28:14.783Z","event":"tool_end","name":"inspectCode","callId":"call_46f123be3a2545e8b53b5ce1","isError":false,"elapsedMillis":10}
+{"ts":"2026-11-21T12:28:14.784Z","event":"model_request","request":4}
+{"ts":"2026-11-21T12:28:14.785Z","event":"model_payload","request":4,"bytes":13705}
+{"ts":"2026-11-21T12:28:15.916Z","event":"model_http_response","request":4,"httpStatus":200}
+{"ts":"2026-11-21T12:28:17.110Z","event":"model_turn_end","request":4,"stopReason":"toolUse","usage":{"input":3866,"output":70,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":3936,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:28:17.110Z","event":"tool_start","name":"inspectCode","callId":"call_5939c29e774a40999c89e672","argsSummary":"{\"side\":\"BASE\",\"path\":\"src/test/java/example/CustomerNamesTest.java\",\"startLine\":1,\"lineCount\":20}"}
+{"ts":"2026-11-21T12:28:17.116Z","event":"tool_result","name":"inspectCode","callId":"call_5939c29e774a40999c89e672","evidenceIds":["ee52128d-4e56-4c46-b7b1-c060c99e561e"],"verificationIds":[]}
+{"ts":"2026-11-21T12:28:17.117Z","event":"tool_end","name":"inspectCode","callId":"call_5939c29e774a40999c89e672","isError":false,"elapsedMillis":6}
+{"ts":"2026-11-21T12:28:17.117Z","event":"model_request","request":5}
+{"ts":"2026-11-21T12:28:17.118Z","event":"model_payload","request":5,"bytes":14888}
+{"ts":"2026-11-21T12:28:18.305Z","event":"model_http_response","request":5,"httpStatus":200}
+{"ts":"2026-11-21T12:28:24.696Z","event":"model_turn_end","request":5,"stopReason":"toolUse","usage":{"input":4195,"output":376,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":4571,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0,"totalFromProvider":false}},"responseModel":"qwen3.6-plus"}
+{"ts":"2026-11-21T12:28:24.696Z","event":"tool_start","name":"submitReview","callId":"call_0a0dada948e44459886b08b6","argsSummary":"{\"summary\":\"本次变更仅修改了测试类 `CustomerNamesTest.java`，引入了一个私有辅助方法 `display(String)` 来封装对 `CustomerNames.displayName()` 的调用。生产代码 `CustomerNames.java` 未发生任何变更。经静态审查，测试逻辑保持等价，未引入行为风险。\",\"findings\":[],\"coverageNote\":\"1. 变更范围：仅限 `src/test/java/example/CustomerNamesTest.java`。\\n2. 源码审查：已读取 Target 版本的 `CustomerNamesTest.java` (evidenceId: f6e6b032-b625-4200-bfce-d6451d89c235) 和 `CustomerNames.java` (evidenceId: e362f6d9-1367-4c07-8057-4b7f4bc316f1)，确认生产代码逻辑未变。\\n3. 对比分析：Base 版本直接调用 `new CustomerNames().displayName(...)`，Target 版本通过私有方法 `display` 间接调用。由于 `display` 方法内部实现与 Base 版本调用逻辑完全一致，且为私有方法，不影响外部契约，因此判定为安全的重构。\\n4. 测试覆盖：现有测试用例 `nullUsesGuest`, `blankUsesGuest`, `trimsValue` 在 Target 中依然存在且逻辑等价。未运行验证，因为静态证据已充分证明语义等价。\\n5. 未覆盖范围：无其他文件变更，无需检查调用方或额外测试。\"}"}
+{"ts":"2026-11-21T12:28:24.706Z","event":"tool_result","name":"submitReview","callId":"call_0a0dada948e44459886b08b6","evidenceIds":[],"verificationIds":[],"result":{"accepted":true,"reviewId":"d81cb0c1-4a3a-481f-9724-9f63487a2c7d"}}
+{"ts":"2026-11-21T12:28:24.706Z","event":"tool_end","name":"submitReview","callId":"call_0a0dada948e44459886b08b6","isError":false,"elapsedMillis":9}
+{"ts":"2026-11-21T12:28:24.706Z","event":"runtime_end","success":true,"reason":"","accepted":true,"requests":5,"toolCalls":5,"usageAvailable":true,"inputTokens":17558,"outputTokens":635,"cacheReadTokens":0,"cacheWriteTokens":0,"payloadBytes":61865,"elapsedMillis":17075}

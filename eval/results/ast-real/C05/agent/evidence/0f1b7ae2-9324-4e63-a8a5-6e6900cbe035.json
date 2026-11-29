@@ -1,0 +1,1 @@
+{"evidenceId":"0f1b7ae2-9324-4e63-a8a5-6e6900cbe035","side":"BASE","commit":"a94695d4ea50e518f9a73a777df652ae8a1daa7a","path":"src/main/java/example/DiscountPolicy.java","blobId":"7a1c6c0718ef8de844d6c5785c97301092616ee3","startLine":4,"endLine":4,"snippet":"        return amount >= 100;","truncated":false}

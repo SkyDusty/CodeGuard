@@ -1,0 +1,11 @@
+{"ts":"2026-11-11T04:48:24.775Z","event":"probe_start","reviewId":"m1-demo","model":"qwen3.6-plus","providerHost":"dashscope.aliyuncs.com"}
+{"ts":"2026-11-11T04:48:24.956Z","event":"model_request","request":1,"roles":["system","user"],"toolResultCallIds":[]}
+{"ts":"2026-11-11T04:48:25.967Z","event":"model_http_response","request":1,"httpStatus":200}
+{"ts":"2026-11-11T04:48:26.204Z","event":"model_turn_end","request":1,"stopReason":"toolUse","inputTokens":314,"outputTokens":14}
+{"ts":"2026-11-11T04:48:26.204Z","event":"pi_tool_start","tool":"getChangeSummary","callId":"call_8ffa47bdf2f94141a7ba8bfd"}
+{"ts":"2026-11-11T04:48:26.234Z","event":"java_tool_response","callId":"call_8ffa47bdf2f94141a7ba8bfd","httpStatus":200,"probeCode":"cg-0303e1cf-02eb-4c9b-8851-6f3c0f10071d","changedFiles":3}
+{"ts":"2026-11-11T04:48:26.234Z","event":"pi_tool_end","tool":"getChangeSummary","callId":"call_8ffa47bdf2f94141a7ba8bfd","isError":false}
+{"ts":"2026-11-11T04:48:26.235Z","event":"model_request","request":2,"roles":["system","user","assistant","tool"],"toolResultCallIds":["call_8ffa47bdf2f94141a7ba8bfd"]}
+{"ts":"2026-11-11T04:48:26.956Z","event":"model_http_response","request":2,"httpStatus":200}
+{"ts":"2026-11-11T04:48:27.572Z","event":"model_turn_end","request":2,"stopReason":"stop","inputTokens":392,"outputTokens":36}
+{"ts":"2026-11-11T04:48:27.572Z","event":"probe_verified","model":"qwen3.6-plus","answer":"cg-0303e1cf-02eb-4c9b-8851-6f3c0f10071d","requestCount":2}

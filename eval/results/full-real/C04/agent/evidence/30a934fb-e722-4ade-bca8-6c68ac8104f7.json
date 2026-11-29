@@ -1,0 +1,1 @@
+{"evidenceId":"30a934fb-e722-4ade-bca8-6c68ac8104f7","side":"TARGET","commit":"ab5793c88aeb6807d4fc96dbfe7540f239d2719a","path":"src/main/java/example/CustomerNames.java","blobId":"3aebb6537c50ab4b44b8ff33d2558e633ffd9a8c","startLine":4,"endLine":4,"snippet":"    String labelForCustomer(String raw) {","truncated":false}

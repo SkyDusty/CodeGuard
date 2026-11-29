@@ -1,0 +1,1 @@
+{"evidenceId":"da53d2da-df22-4248-a3ab-8f658839c2d1","side":"BASE","commit":"7b16930e5a42fd4bbb4d4973d549590a1c074ac5","path":"src/main/java/example/LabelPolicy.java","blobId":"07e6f92b486036cafaba006af171ef41ded2f923","startLine":4,"endLine":4,"snippet":"        return \"guest\";","truncated":false}

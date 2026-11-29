@@ -1,0 +1,201 @@
+{
+  "status": 200,
+  "body": {
+    "reviewId": "c2b49471-808e-4338-80d1-8e4e5c8512f4",
+    "repository": "C:\\Users\\skydusty\\work\\xm\\eval\\contract\\work\\repo",
+    "baseCommit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+    "targetCommit": "27429310fe35c7994b080fceecb9940604576e4c",
+    "outcome": "COMPLETED",
+    "summary": "已返回 2 份 diff 片段、2 个文件版本的源码范围（完整返回 2 个）；Agent 提交风险 1 项，实际测试记录 0 组。",
+    "changes": [
+      {
+        "type": "MODIFY",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "baseRange": {
+          "startLine": 4,
+          "endLine": 4
+        },
+        "targetRange": {
+          "startLine": 4,
+          "endLine": 4
+        }
+      }
+    ],
+    "otherChangedPaths": [],
+    "evidence": [
+      {
+        "evidenceId": "045b64e8-e462-42db-a237-70c7ba722244",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "blobId": "07e6f92b486036cafaba006af171ef41ded2f923",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return \"guest\";",
+        "truncated": false
+      },
+      {
+        "evidenceId": "45cbf91d-1aca-48e6-8ffb-85a0960ec8c5",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "blobId": "07e6f92b486036cafaba006af171ef41ded2f923",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass LabelPolicy {\n    String fallback() {\n        return \"guest\";\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "cf2304e6-532b-4ad6-81a1-c3290d6716b2",
+        "side": "TARGET",
+        "commit": "27429310fe35c7994b080fceecb9940604576e4c",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "blobId": "3cd8cf045d7caa535243a315e8fc5fe6fa8b9238",
+        "startLine": 1,
+        "endLine": 6,
+        "snippet": "package example;\nclass LabelPolicy {\n    String fallback() {\n        return null;\n    }\n}",
+        "truncated": false
+      },
+      {
+        "evidenceId": "e3a94642-6605-48f7-8c41-728decd1ad8f",
+        "side": "TARGET",
+        "commit": "27429310fe35c7994b080fceecb9940604576e4c",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "blobId": "3cd8cf045d7caa535243a315e8fc5fe6fa8b9238",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return null;",
+        "truncated": false
+      }
+    ],
+    "findings": [
+      {
+        "title": "fallback() 方法返回值由非空字符串变更为 null",
+        "severity": "HIGH",
+        "description": "方法 `fallback()` 的返回值从硬编码字符串 \"guest\" 变为 null。如果调用方依赖该返回值进行后续操作（如字符串拼接、方法调用等），且未进行 null 检查，将导致 NullPointerException。此外，业务逻辑上可能意味着“无默认标签”，需确认是否符合预期。",
+        "changeEvidence": [
+          {
+            "evidenceId": "045b64e8-e462-42db-a237-70c7ba722244",
+            "side": "BASE",
+            "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+            "path": "src/main/java/example/LabelPolicy.java",
+            "blobId": "07e6f92b486036cafaba006af171ef41ded2f923",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return \"guest\";",
+            "truncated": false
+          },
+          {
+            "evidenceId": "e3a94642-6605-48f7-8c41-728decd1ad8f",
+            "side": "TARGET",
+            "commit": "27429310fe35c7994b080fceecb9940604576e4c",
+            "path": "src/main/java/example/LabelPolicy.java",
+            "blobId": "3cd8cf045d7caa535243a315e8fc5fe6fa8b9238",
+            "startLine": 4,
+            "endLine": 4,
+            "snippet": "        return null;",
+            "truncated": false
+          }
+        ],
+        "codeEvidence": [
+          {
+            "evidenceId": "45cbf91d-1aca-48e6-8ffb-85a0960ec8c5",
+            "side": "BASE",
+            "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+            "path": "src/main/java/example/LabelPolicy.java",
+            "blobId": "07e6f92b486036cafaba006af171ef41ded2f923",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nclass LabelPolicy {\n    String fallback() {\n        return \"guest\";\n    }\n}",
+            "truncated": false
+          },
+          {
+            "evidenceId": "cf2304e6-532b-4ad6-81a1-c3290d6716b2",
+            "side": "TARGET",
+            "commit": "27429310fe35c7994b080fceecb9940604576e4c",
+            "path": "src/main/java/example/LabelPolicy.java",
+            "blobId": "3cd8cf045d7caa535243a315e8fc5fe6fa8b9238",
+            "startLine": 1,
+            "endLine": 6,
+            "snippet": "package example;\nclass LabelPolicy {\n    String fallback() {\n        return null;\n    }\n}",
+            "truncated": false
+          }
+        ],
+        "verificationIds": [],
+        "validationStatus": "STATIC_ONLY",
+        "rationale": null
+      }
+    ],
+    "verifications": [],
+    "coverageNote": "Java 仅统计成功工具返回的源码范围；diff 片段和检索命中不计作 inspectCode 读取。完整返回不等于完整理解或审查；POM / 配置构建语义未审查。",
+    "limitations": [
+      "在线验证仅运行 Target；测试失败不单独证明由本次提交引入。",
+      "测试通过只覆盖所选测试；静态判断和严重程度仍需人工复核。",
+      "仅支持 Java 17 标准源码布局；引用可能是候选，片段可能裁剪；不审查 POM / 配置构建语义。",
+      "其他变更路径最多列出 100 项。"
+    ],
+    "diffEvidence": [
+      {
+        "evidenceId": "045b64e8-e462-42db-a237-70c7ba722244",
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "blobId": "07e6f92b486036cafaba006af171ef41ded2f923",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return \"guest\";",
+        "truncated": false
+      },
+      {
+        "evidenceId": "e3a94642-6605-48f7-8c41-728decd1ad8f",
+        "side": "TARGET",
+        "commit": "27429310fe35c7994b080fceecb9940604576e4c",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "blobId": "3cd8cf045d7caa535243a315e8fc5fe6fa8b9238",
+        "startLine": 4,
+        "endLine": 4,
+        "snippet": "        return null;",
+        "truncated": false
+      }
+    ],
+    "codeCoverage": [
+      {
+        "side": "BASE",
+        "commit": "7b16930e5a42fd4bbb4d4973d549590a1c074ac5",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "45cbf91d-1aca-48e6-8ffb-85a0960ec8c5",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      },
+      {
+        "side": "TARGET",
+        "commit": "27429310fe35c7994b080fceecb9940604576e4c",
+        "path": "src/main/java/example/LabelPolicy.java",
+        "fileLineCount": 6,
+        "reads": [
+          {
+            "evidenceId": "cf2304e6-532b-4ad6-81a1-c3290d6716b2",
+            "startLine": 1,
+            "endLine": 6,
+            "truncated": false,
+            "partialLastLine": false
+          }
+        ],
+        "completeFile": true
+      }
+    ],
+    "agentAnalysis": {
+      "summary": "本次提交修改了 `LabelPolicy.java` 中的 `fallback()` 方法，将返回值从 `\"guest\"` 更改为 `null`。这一变更改变了方法的语义，可能导致调用方在期望非空字符串时遇到 `NullPointerException` 或逻辑错误。由于未找到相关的单元测试，无法通过自动化测试验证此变更对系统整体行为的影响。",
+      "coverageNote": "已检查 `LabelPolicy.java` 的完整源码。未在 TESTS 范围内找到针对 `LabelPolicy` 类的测试用例，因此未执行任何验证测试。未检查 `fallback()` 方法的调用方，因为初始 diff 未提供调用链信息且未主动发起 findReferences 查询（若需进一步评估影响范围，建议检查调用方）。",
+      "coverageClaimsVerified": false
+    }
+  }
+}
