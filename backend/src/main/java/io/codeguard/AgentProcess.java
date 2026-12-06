@@ -36,6 +36,12 @@ final class AgentProcess {
                     "initialSummary", initial, "deadlineEpochMs", session.deadline().toEpochMilli(),
                     "maxModelRequests", maxRequests, "maxToolCalls", maxTools, "contextMode", session.contextMode()));
             startContext.put("strategy", session.strategy());
+            // 会话树默认关闭；开启时下发文件级调查点（branchId 由 Java 预分配，证据已预登记）。
+            boolean sessionTree = "true".equalsIgnoreCase(System.getenv().getOrDefault("CODEGUARD_SESSION_TREE", "false"));
+            if (sessionTree) {
+                startContext.put("changePoints", session.changePoints());
+                startContext.put("sessionTree", true);
+            }
             // 保存模型实际收到的初始 diff 首页，供无工具基线复用；不含 token / API Key。
             session.writeJson("initial-context.json", startContext);
             String runtimeScript = script.toAbsolutePath().normalize().toString();

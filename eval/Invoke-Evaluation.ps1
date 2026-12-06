@@ -2,6 +2,7 @@ param(
     [ValidateSet('both','agent','baseline')][string]$Mode = 'both',
     [ValidateSet('AST','FULL_FILE')][string]$Variant = 'AST',
     [ValidateSet('m6-v1','contract-v1')][string]$Strategy = 'contract-v1',
+    [switch]$SessionTree,
     [string]$Cases = 'C01,C02,C03,C04,C05,C06',
     [string]$Out = '',
     [string]$InitialDir = '',
@@ -13,7 +14,7 @@ $m6Root = Split-Path $PSScriptRoot -Parent
 Push-Location $m6Root
 $m6Server = $null
 $m6Names = @('CODEGUARD_LOCAL_TOKEN','CODEGUARD_PORT','CODEGUARD_M4_ENABLED','CODEGUARD_REPO_PATH','CODEGUARD_CONTEXT_MODE','CODEGUARD_EVIDENCE_DIR','CODEGUARD_RUNTIME_DIR',
-    'CODEGUARD_TASK_TIMEOUT_SECONDS','CODEGUARD_MAX_MODEL_REQUESTS','CODEGUARD_MAX_TOOL_CALLS','CODEGUARD_REVIEW_STRATEGY')
+    'CODEGUARD_TASK_TIMEOUT_SECONDS','CODEGUARD_MAX_MODEL_REQUESTS','CODEGUARD_MAX_TOOL_CALLS','CODEGUARD_REVIEW_STRATEGY','CODEGUARD_SESSION_TREE')
 $m6Previous = @{}
 foreach($m6Name in $m6Names) { $m6Previous[$m6Name] = [Environment]::GetEnvironmentVariable($m6Name, 'Process') }
 try {
@@ -26,6 +27,8 @@ try {
     $env:CODEGUARD_REPO_PATH = ''
     $env:CODEGUARD_CONTEXT_MODE = $Variant
     $env:CODEGUARD_REVIEW_STRATEGY = $Strategy
+    # 会话树开关显式落值，避免同终端连续跑 on/off 时环境变量残留。
+    $env:CODEGUARD_SESSION_TREE = $SessionTree ? 'true' : 'false'
     $env:CODEGUARD_EVIDENCE_DIR = Join-Path $m6Root ('eval/service-' + $Variant.ToLower())
     $env:CODEGUARD_RUNTIME_DIR = Join-Path $m6Root 'agent-runtime'
     # 两个 Context 组使用同一预算，不读取操作者可能遗留的预算覆盖。

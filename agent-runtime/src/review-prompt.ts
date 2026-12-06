@@ -21,3 +21,24 @@ export function reviewStrategy(version = "m6-v1") {
 TESTS 搜索为空不是调查完成的依据。若风险依赖使用方，继续按需查源码；已有充分静态证据可以不测，无合适测试不能用无关测试通过证明风险不存在。语义等价或明确受保护的变更可少查并零发现，不必走固定工具顺序。
 每个 finding 增加 rationale：triggerCondition（具体触发条件）、expectedBehavior（源码/测试/契约支持的预期）、actualBehavior（当前行为及影响）、uncertainty（未确认内容，无则明确写无）。这些是简短的证据说明，不是内部思考过程；沿用结构化证据 ID，不编造契约或测试。` };
 }
+
+/** 分支系统提示约束段：追加到主策略提示后。 */
+export const branchPromptSuffix = `
+本分支只调查一个文件级改动点，范围如下方的分支用户消息。工具集只含四个只读取证工具与 submitBranchSummary（没有 runVerification、没有 submitReview）。测试只发现不执行：把相关 testId 写进 submitBranchSummary 的 testsFound，由主线统一验证。证据 ID 全局共享，初始 diff 证据的 evidenceId 已在消息中给出，可直接引用。调查结束必须调用 submitBranchSummary，不要用普通文本代替。`;
+
+/** 分支用户消息：由 Java 下发的文件级调查点渲染。 */
+export function branchUserMessage(point: {
+  branchId: string; type: string; path: string; files?: string[];
+  baseRanges?: { startLine: number; endLine: number }[]; targetRanges?: { startLine: number; endLine: number }[];
+  base?: { evidenceId: string; snippet: string } | null; target?: { evidenceId: string; snippet: string } | null;
+}): string {
+  const files = point.files && point.files.length ? point.files : [point.path];
+  const ranges = (point.targetRanges ?? []).map(r => `L${r.startLine}-${r.endLine}`).join(", ");
+  const baseEv = point.base ? `\nBase 证据（evidenceId=${point.base.evidenceId}）：\n${point.base.snippet}` : "";
+  const targetEv = point.target ? `\nTarget 证据（evidenceId=${point.target.evidenceId}）：\n${point.target.snippet}` : "";
+  const fileList = files.length > 1 ? `\n本分支覆盖文件：${files.join("、")}` : "";
+  return `分支调查目标（branchId=${point.branchId}）：${point.type} ${files[0]}${fileList}`
+    + (ranges ? `，Target 改动行 ${ranges}` : "")
+    + `${baseEv}${targetEv}`
+    + `\n\n请围绕该改动点调查：语义影响与边界条件、调用方契约（必要时 findReferences/searchEvidence）、可验证的已有测试（searchEvidence TESTS 发现 testId，不要执行）。完成后调用 submitBranchSummary 提交结构化小结。`;
+}

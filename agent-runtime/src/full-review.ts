@@ -1,9 +1,14 @@
-import { Agent, type AgentTool, type StreamFn } from "@earendil-works/pi-agent-core";
+import { Agent, type AgentTool, type AgentMessage, type StreamFn } from "@earendil-works/pi-agent-core";
 import { requestReviewTool } from "./java-tool.js";
 import { createQwen } from "./qwen.js";
 import { toolsForStrategy } from "./review-tools.js";
 import { reviewStrategy, reviewQuestion } from "./review-prompt.js";
 import { createHash } from "node:crypto";
+import {
+  createControllerState, followUpDecision, markSteeringSent, recordReadKey, steeringDecision,
+  type ControllerLimits, type ControllerState,
+} from "./review-controller.js";
+import { runBranches, type ChangePointInput, type BranchSummaryInput } from "./session-tree.js";
 
 export interface ReviewStart {
   reviewId: string;
@@ -16,6 +21,9 @@ export interface ReviewStart {
   maxToolCalls: number;
   contextMode?: string;
   strategy?: string;
+  changePoints?: ChangePointInput[];
+  sessionTree?: boolean;
+  branchSummaries?: BranchSummaryInput[];
 }
 
 type Trace = (event: string, fields: Record<string, unknown>) => void;
@@ -31,6 +39,16 @@ export function validateStart(start: ReviewStart) {
       || !Number.isInteger(start.maxToolCalls) || start.maxToolCalls < 1 || start.maxToolCalls > 64) {
     throw new Error("INVALID_START_CONTEXT");
   }
+}
+
+/** 从 Java 工具错误消息里剥离可读的拒绝原因。 */
+function rejectionReason(message: string): string {
+  const match = message.match(/Java 工具请求失败（HTTP (\d+)）：(.+)/);
+  return match ? match[2] : message;
+}
+
+function toUserMessage(text: string): AgentMessage {
+  return { role: "user", content: [{ type: "text", text }], timestamp: Date.now() };
 }
 
 /** 测试可注入受控模型；正式入口始终使用已验证的百炼 Provider 和真实 Java 回调。 */
@@ -55,6 +73,14 @@ export async function runFullReview(start: ReviewStart, options: {
   let usageAvailable = false;
   let payloadBytes = 0;
   let requestTimeoutReason = "MODEL_ERROR_OR_TIMEOUT";
+  const controller: ControllerState = createControllerState();
+  const limits: ControllerLimits = {
+    maxModelRequests: start.maxModelRequests,
+    maxToolCalls: start.maxToolCalls,
+    deadlineEpochMs: start.deadlineEpochMs,
+    startedAtMs: started,
+  };
+  const pendingToolArgs = new Map<string, unknown>();
   const tools: AgentTool[] = toolsForStrategy(strategy.version).map(({ name, description, properties, required }) => ({
     name, label: name, description,
     parameters: { type: "object", properties, required, additionalProperties: false },
@@ -64,12 +90,23 @@ export async function runFullReview(start: ReviewStart, options: {
         // 包含镜像检查、创建、120 秒执行、输出收集和清理；仍受任务截止时间约束。
         const timeout = Math.min(name === "runVerification" ? 200_000 : 4_000, remaining);
         const result = await callTool(name, callId, args, signal, timeout);
-        if (name === "submitReview" && (result as { accepted?: boolean })?.accepted === true) { accepted = true; }
+        if (name === "submitReview") {
+          if ((result as { accepted?: boolean })?.accepted === true) {
+            accepted = true;
+            controller.lastSubmitRejection = null;
+          } else {
+            controller.lastSubmitRejection = (result as { reason?: string; message?: string })?.reason
+              ?? (result as { message?: string })?.message ?? "Java 未接受提交";
+          }
+        }
         trace("tool_result", { name, callId, ...references(result),
           ...(name === "runVerification" || name === "submitReview" ? { result } : {}) });
         return { content: [{ type: "text", text: JSON.stringify(result) }], details: undefined };
       } catch (error) {
         const message = error instanceof Error ? error.message : "JAVA_TOOL_ERROR";
+        if (name === "submitReview") {
+          controller.lastSubmitRejection = rejectionReason(message);
+        }
         if (message.startsWith("Java 工具服务不可用或请求超时")) { reason = "TOOL_TIMEOUT_OR_UNAVAILABLE"; }
         else if (/HTTP (401|403|404|409|500)/.test(message)) { reason = "JAVA_TOOL_REJECTED"; }
         // 400 校验失败由 Pi 作为错误工具结果回传，模型可以使用剩余预算修正。
@@ -89,10 +126,29 @@ export async function runFullReview(start: ReviewStart, options: {
       }
       return undefined;
     },
-    // 接受提交后不再请求模型；同一批次的后续调用还会被 beforeToolCall / Java 入口拒绝。
-    finishTurn: () => {
+    // 软引导：steering / followUp 只在轮次边界入队，循环会因队列非空自动续跑。
+    // finishTurn 只负责硬终止（已接受 / 硬失败 / 请求预算耗尽），永不返回 continue。
+    finishTurn: (turn) => {
       if (accepted || reason) { return { action: "end" }; }
       if (requests >= start.maxModelRequests) { reason = "MODEL_BUDGET"; return { action: "end" }; }
+      const hasToolCalls = (turn.message.content ?? []).some((block) => (block as { type?: string }).type === "toolCall");
+      if (hasToolCalls) {
+        // 模型仍在探索：只做软引导。
+        const signal = steeringDecision(controller, limits, Date.now(), requests, toolCalls);
+        if (signal) {
+          agent.steer(toUserMessage(signal.message));
+          markSteeringSent(controller, signal);
+          trace("steering_queued", { kind: signal.kind, key: signal.key, message: signal.message.slice(0, 200) });
+        }
+      } else {
+        // 模型准备收敛：只走交付门禁补漏。
+        const signal = followUpDecision(controller, accepted, Boolean(reason));
+        if (signal) {
+          agent.followUp(toUserMessage(signal.message));
+          controller.followUpSent = true;
+          trace("followup_queued", { kind: signal.kind });
+        }
+      }
       return undefined;
     },
     streamFn: (currentModel, context, sdkOptions) => {
@@ -118,11 +174,15 @@ export async function runFullReview(start: ReviewStart, options: {
   agent.subscribe(event => {
     if (event.type === "tool_execution_start") {
       toolCalls++;
+      pendingToolArgs.set(event.toolCallId, event.args);
       // 未知工具或 schema 错误会在 beforeToolCall 之前被 SDK 拒绝，也必须计入尝试预算。
       if (toolCalls > start.maxToolCalls && !accepted) { reason = "TOOL_BUDGET"; }
       trace("tool_start", { name: event.toolName, callId: event.toolCallId,
         argsSummary: JSON.stringify(event.args).slice(0, 2_000) });
     } else if (event.type === "tool_execution_end") {
+      const args = pendingToolArgs.get(event.toolCallId);
+      pendingToolArgs.delete(event.toolCallId);
+      if (!event.isError) { recordReadKey(controller, event.toolName, args); }
       trace("tool_end", { name: event.toolName, callId: event.toolCallId, isError: event.isError, elapsedMillis: event.durationMs });
     } else if (event.type === "message_end" && event.message.role === "assistant") {
       const { usage, stopReason } = event.message;
@@ -146,11 +206,11 @@ export async function runFullReview(start: ReviewStart, options: {
     baseCommit: start.baseCommit, targetCommit: start.targetCommit,
     maxModelRequests: start.maxModelRequests, maxToolCalls: start.maxToolCalls });
   try {
-    await agent.prompt(reviewQuestion + JSON.stringify(start.initialSummary));
-    if (!accepted && !reason) {
-      trace("submission_reminder", {});
-      await agent.prompt("尚未收到合法 submitReview。请使用已有证据提交结构化结果；如仍需取证，可使用剩余预算。不要用普通文本代替提交。");
-    }
+    // 收敛后由 followUp 队列在 finishTurn 内拉起补交，不再手写第二次 prompt。
+    const initialText = reviewQuestion + JSON.stringify(start.initialSummary)
+      + (start.branchSummaries?.length ? "\n\n各分支调查小结（含未调查清单，请优先核查未调查改动点）：\n"
+        + renderBranchSummaries(start.branchSummaries) : "");
+    await agent.prompt(initialText);
   } catch {
     reason ||= "AGENT_RUNTIME_ERROR";
   } finally {
@@ -176,4 +236,40 @@ function references(value: unknown) {
   }
   visit(value);
   return { evidenceIds, verificationIds };
+}
+
+function renderBranchSummaries(summaries: BranchSummaryInput[]): string {
+  return summaries.map((s) => {
+    if (s.status === "done") {
+      return `[${s.branchId} ${s.tag}] 结论：${s.conclusion ?? ""}\n证据：${(s.evidenceIds ?? []).join(", ") || "无"}\n发现的测试：${(s.testsFound ?? []).join(", ") || "无"}\n不确定：${s.uncertainties ?? ""}`;
+    }
+    if (s.status === "incomplete") {
+      return `[${s.branchId} ${s.tag}] 分支调查未完成（${s.endReason ?? "未知原因"}）。已取得证据：${(s.evidenceIds ?? []).join(", ") || "无"}。片段：${s.lastTextTail ?? ""}`;
+    }
+    return `[${s.branchId} ${s.tag}] 尚未调查（${s.skippedReason ?? "skipped"}）。请主线优先核查此改动点。`;
+  }).join("\n\n");
+}
+
+/** 会话树入口：开关开启且多改动点时，先跑分支、再跑主线（注入分支小结）。 */
+export async function runBranchedReview(start: ReviewStart, options: {
+  streamFn?: StreamFn; callTool?: ToolCaller; trace?: Trace;
+} = {}) {
+  if (!start.sessionTree || !start.changePoints || start.changePoints.length <= 1) {
+    return runFullReview(start, options);
+  }
+  const callTool: ToolCaller = options.callTool ?? ((name, callId, args, signal, timeoutMs) =>
+    requestReviewTool(start.port, process.env.CODEGUARD_LOCAL_TOKEN!, start.reviewId, name, callId, args, signal, timeoutMs));
+  const { summaries, poolUsed, total } = await runBranches(
+    { reviewId: start.reviewId, port: start.port, deadlineEpochMs: start.deadlineEpochMs,
+      maxModelRequests: start.maxModelRequests, maxToolCalls: start.maxToolCalls, strategy: start.strategy },
+    start.changePoints,
+    { callTool, trace: options.trace, streamFn: options.streamFn },
+  );
+  options.trace?.("session_tree", { branchPoolUsed: poolUsed, branchTotal: total });
+  // 主线预算 = 保底 6 + 分支池未用余额回流；总请求/工具严格 ≤ start 的全局预算。
+  const mainBudget = {
+    maxModelRequests: Math.max(1, start.maxModelRequests - total.requests),
+    maxToolCalls: Math.max(1, start.maxToolCalls - total.toolCalls),
+  };
+  return runFullReview({ ...start, branchSummaries: summaries, ...mainBudget }, options);
 }

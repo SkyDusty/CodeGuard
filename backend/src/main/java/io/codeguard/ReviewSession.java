@@ -32,6 +32,8 @@ final class ReviewSession {
     private final Set<String> returnedTests = new HashSet<>();
     private final Map<List<String>, VerificationResult> runs = new LinkedHashMap<>();
     private final Set<String> verificationIds = new HashSet<>();
+    private final Set<String> validBranchIds = new HashSet<>();
+    private final Set<String> closedBranchIds = new HashSet<>();
     private final Object auditLock = new Object();
     private final Object cancellationLock = new Object();
     private volatile ReviewReport candidate;
@@ -82,6 +84,17 @@ final class ReviewSession {
         return summary;
     }
 
+    /** 会话树开启时下发文件级调查点；分支证据预登记，branchId 由 Java 固定分配。 */
+    synchronized Object changePoints() throws IOException {
+        List<M2Review.ChangePoint> points = review.changePoints();
+        for (var point : points) {
+            validBranchIds.add(point.branchId());
+            if (point.base() != null) { changeIds.add(point.base().evidenceId()); }
+            if (point.target() != null) { changeIds.add(point.target().evidenceId()); }
+        }
+        return points;
+    }
+
     synchronized Object execute(String callId, String name, Map<String, Object> args) throws IOException {
         ensureOpen();
         if (++calls > maxTools) { throw new IllegalStateException("TOOL_BUDGET"); }
@@ -92,6 +105,7 @@ final class ReviewSession {
             switch (name) {
                 case "runVerification" -> result = verify(args);
                 case "submitReview" -> result = submit(args);
+                case "submitBranchSummary" -> result = branchSummary(args);
                 default -> result = review.execute(name, args);
             }
             if (closed || Instant.now().isAfter(deadline)) { throw new IllegalStateException("TASK_DEADLINE"); }
@@ -187,6 +201,34 @@ final class ReviewSession {
         // 候选报告一旦接受，同一轮后续工具也被关闭；最终发布还要等待 Node 正常退出。
         candidate = report;
         return Map.of("accepted", true, "reviewId", id());
+    }
+
+    record BranchSummary(String branchId, String goal, String conclusion, List<String> evidenceIds,
+                         List<String> testsFound, String uncertainties) {}
+
+    private Object branchSummary(Map<String, Object> args) throws IOException {
+        only(args, "branchId", "goal", "conclusion", "evidenceIds", "testsFound", "uncertainties");
+        String branchId = required(args, "branchId", 40);
+        if (!validBranchIds.contains(branchId)) { throw new IllegalArgumentException("未知分支"); }
+        if (closedBranchIds.contains(branchId)) { throw new IllegalStateException("分支已关闭"); }
+        text(args.get("goal"), 200, "goal");
+        text(args.get("conclusion"), 800, "conclusion");
+        text(args.get("uncertainties"), 400, "uncertainties");
+        var known = new HashSet<>(changeIds);
+        known.addAll(codeIds);
+        readEvidence(ids(args.get("evidenceIds"), 1, 6), known);
+        List<String> tests = args.get("testsFound") == null ? List.of() : ids(args.get("testsFound"), 0, 3);
+        if (!returnedTests.containsAll(tests)) { throw new IllegalArgumentException("testId 必须先由 TESTS 检索返回"); }
+        var summary = new BranchSummary(branchId, (String) args.get("goal"), (String) args.get("conclusion"),
+                ids(args.get("evidenceIds"), 1, 6), tests, (String) args.get("uncertainties"));
+        closedBranchIds.add(branchId);
+        Path summaries = directory().resolve("branch-summaries");
+        Files.createDirectories(summaries);
+        Path temporary = summaries.resolve(branchId + ".json.tmp");
+        json.writeValue(temporary.toFile(), summary);
+        Files.move(temporary, summaries.resolve(branchId + ".json"),
+                StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        return Map.of("accepted", true, "branchId", branchId);
     }
 
     synchronized VerificationResult verification(String verificationId) throws IOException {
@@ -301,6 +343,13 @@ final class ReviewSession {
         if (!(value instanceof String text) || text.isBlank() || text.length() > max) {
             throw new IllegalArgumentException(field + " 需要非空且有界的文本");
         }
+    }
+
+    private static String required(Map<String, Object> args, String key, int maxLength) {
+        if (!(args.get(key) instanceof String value) || value.isBlank() || value.length() > maxLength) {
+            throw new IllegalArgumentException("无效参数 " + key);
+        }
+        return value;
     }
 
     private static List<String> ids(Object value, int min, int max) {

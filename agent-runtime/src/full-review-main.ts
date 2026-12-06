@@ -1,4 +1,4 @@
-import { runFullReview, validateStart, type ReviewStart } from "./full-review.js";
+import { runBranchedReview, validateStart, type ReviewStart } from "./full-review.js";
 
 async function main() {
   if (!process.env.CODEGUARD_LOCAL_TOKEN?.trim() || !process.env.DASHSCOPE_API_KEY?.trim()) {
@@ -12,7 +12,7 @@ async function main() {
   }
   const start = JSON.parse(input) as ReviewStart;
   validateStart(start);
-  const result = await runFullReview(start);
+  const result = await runBranchedReview(start);
   process.exitCode = result.success ? 0 : 1;
 }
 

@@ -2,8 +2,11 @@ package io.codeguard;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Set;
 import java.util.List;
 
@@ -15,6 +18,10 @@ final class M2Review {
                    int skippedSnapshotEntries, ChangeDetails change) {}
     record ChangeDetails(String type, String path, GitReview.LineRange baseRange, GitReview.LineRange targetRange,
                          EvidenceStore.Evidence base, EvidenceStore.Evidence target) {}
+    /** 文件级调查点：hunk 级 Change 按 path 聚合后的分支单元。branchId 由 Java 预分配。 */
+    record ChangePoint(String branchId, String type, String path, List<String> files,
+                       List<GitReview.LineRange> baseRanges, List<GitReview.LineRange> targetRanges,
+                       EvidenceStore.Evidence base, EvidenceStore.Evidence target) {}
     // truncated 描述请求的方法/窗口是否再次裁剪；是否读完整文件应看 completeFile 和 fileLineCount。
     record Inspection(String evidenceId, GitReview.Side side, String commit, String path, int startLine, int endLine,
                       String snippet, boolean truncated, String className, String method, String symbolId,
@@ -131,6 +138,48 @@ final class M2Review {
         }
         return new Summary(git.base(), git.target(), count, cursor + 1 < count ? cursor + 1 : null,
                 git.skippedSnapshotEntries(), result);
+    }
+
+    /** 文件级调查点：按 path 聚合 hunk 级 Change，上限 4，超出合并为"其余变更"。分支证据预登记。 */
+    synchronized List<ChangePoint> changePoints() throws IOException {
+        var byPath = new LinkedHashMap<String, List<GitReview.Change>>();
+        for (var change : git.changes()) {
+            byPath.computeIfAbsent(change.path(), key -> new ArrayList<>()).add(change);
+        }
+        List<ChangePoint> points = new ArrayList<>();
+        for (var entry : byPath.entrySet()) {
+            String path = entry.getKey();
+            List<GitReview.Change> hunks = entry.getValue();
+            String type = hunks.get(0).type();
+            List<GitReview.LineRange> baseRanges = hunks.stream().map(GitReview.Change::baseRange)
+                    .filter(Objects::nonNull).toList();
+            List<GitReview.LineRange> targetRanges = hunks.stream().map(GitReview.Change::targetRange)
+                    .filter(Objects::nonNull).toList();
+            var base = diffEvidence(GitReview.Side.BASE, path, hunks.get(0).baseRange());
+            var target = diffEvidence(GitReview.Side.TARGET, path, hunks.get(0).targetRange());
+            points.add(new ChangePoint("", type, path, List.of(path), baseRanges, targetRanges, base, target));
+        }
+        List<ChangePoint> limited = new ArrayList<>();
+        if (points.size() <= 4) {
+            for (int i = 0; i < points.size(); i++) {
+                limited.add(withBranchId(points.get(i), "branch-" + (i + 1)));
+            }
+        } else {
+            for (int i = 0; i < 3; i++) {
+                limited.add(withBranchId(points.get(i), "branch-" + (i + 1)));
+            }
+            var rest = points.subList(3, points.size());
+            List<String> files = rest.stream().map(ChangePoint::path).toList();
+            List<GitReview.LineRange> baseRanges = rest.stream().flatMap(p -> p.baseRanges().stream()).toList();
+            List<GitReview.LineRange> targetRanges = rest.stream().flatMap(p -> p.targetRanges().stream()).toList();
+            limited.add(new ChangePoint("branch-4", "MIXED", rest.get(0).path(), files, baseRanges, targetRanges, null, null));
+        }
+        return List.copyOf(limited);
+    }
+
+    private static ChangePoint withBranchId(ChangePoint point, String branchId) {
+        return new ChangePoint(branchId, point.type(), point.path(), point.files(),
+                point.baseRanges(), point.targetRanges(), point.base(), point.target());
     }
 
     private EvidenceStore.Evidence diffEvidence(GitReview.Side side, String path, GitReview.LineRange range)

@@ -48,3 +48,23 @@ export function toolsForStrategy(version: string) {
     } },
   });
 }
+
+// 分支终结工具：模型不填 branchId（由 Node 包装层注入），不参与重复检索记账。
+export const branchSummaryTool = {
+  name: "submitBranchSummary", label: "submitBranchSummary",
+  description: "结束本分支调查并提交结构化小结。仅本分支可用；证据 ID 全局共享，测试只发现不执行（testsFound 交主线统一验证）。",
+  properties: {
+    goal: { type: "string", minLength: 1, maxLength: 200 },
+    conclusion: { type: "string", minLength: 1, maxLength: 800 },
+    evidenceIds: { type: "array", items: { type: "string", maxLength: 36 }, minItems: 1, maxItems: 6 },
+    testsFound: { type: "array", items: { type: "string", maxLength: 180 }, maxItems: 3 },
+    uncertainties: { type: "string", minLength: 1, maxLength: 400 },
+  },
+  required: ["goal", "conclusion", "evidenceIds", "testsFound", "uncertainties"],
+} as const;
+
+/** 分支工具集：四个只读工具 + submitBranchSummary（物理移除 submitReview 与 runVerification）。 */
+export function branchToolsForStrategy(version: string) {
+  if (version !== "m6-v1" && version !== "contract-v1") throw new Error("INVALID_REVIEW_STRATEGY");
+  return [...codeTools, branchSummaryTool];
+}

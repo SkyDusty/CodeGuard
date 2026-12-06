@@ -172,3 +172,78 @@ test("服务端策略选择真实提示和 schema，Trace 哈希对应实际模�
   assert.equal(event.promptSha256, createHash("sha256").update(prompt).digest("hex"));
   await assert.rejects(() => runFullReview(start({strategy:"arbitrary-path"})), /STRATEGY/);
 });
+
+// —— steering / followUp 控制器端到端 ——
+
+const search = { type: "toolCall", id: "search", name: "searchEvidence",
+  arguments: { scope: "SOURCE", query: "DiscountPolicy" } };
+const inspectA = { type: "toolCall", id: "inspectA", name: "inspectCode",
+  arguments: { side: "TARGET", path: "src/main/java/example/DiscountPolicy.java", startLine: 1 } };
+
+test("交替重复只读查询触发 steering 纠偏并注入模型上下文", async () => {
+  const events = [];
+  const userTexts = [];
+  const run = controlled([{ content: [inspectA] }, { content: [search] }, { content: [{ ...inspectA, id: "inspectA2" }] },
+    { content: [submit] }]);
+  const result = await runFullReview(start(), {
+    streamFn: (model, context, options) => {
+      const last = context.messages.filter(m => m.role === "user").at(-1);
+      if (last) userTexts.push(last.content.map(c => c.text).join(""));
+      return run(model, context, options);
+    },
+    callTool: async (name) => name === "submitReview" ? { accepted: true } : { evidenceId: randomUUID() },
+    trace: (event, fields) => events.push({ event, ...fields }),
+  });
+  assert.equal(result.success, true);
+  assert.equal(result.requests, 4);
+  const steering = events.find(e => e.event === "steering_queued");
+  assert.ok(steering, "应触发 steering");
+  assert.equal(steering.kind, "duplicate");
+  assert.ok(userTexts.some(t => t.includes("停止重复")), "纠偏指令应注入后续模型请求");
+});
+
+test("软预算预警在 60% 请求数触发，且继续可正常提交", async () => {
+  const events = [];
+  const distinct = i => ({ type: "toolCall", id: `inspect${i}`, name: "inspectCode",
+    arguments: { side: "TARGET", path: `src/main/java/example/P${i}.java`, startLine: 1 } });
+  const result = await runFullReview(start({ maxModelRequests: 8 }), {
+    streamFn: controlled([1, 2, 3, 4, 5].map(i => ({ content: [distinct(i)] })).concat({ content: [submit] })),
+    callTool: async (name) => name === "submitReview" ? { accepted: true } : { evidenceId: randomUUID() },
+    trace: (event, fields) => events.push({ event, ...fields }),
+  });
+  assert.equal(result.success, true);
+  assert.equal(result.requests, 6);
+  const budget = events.find(e => e.event === "steering_queued" && e.kind === "softBudget");
+  assert.ok(budget, "请求数达到 60% 应触发软预算预警");
+});
+
+test("模型收敛未提交由 followUp 拉起补交", async () => {
+  const events = [];
+  const result = await runFullReview(start(), {
+    streamFn: controlled([{ content: [{ type: "text", text: "done" }], reason: "stop" }, { content: [submit] }]),
+    callTool: async () => ({ accepted: true }), trace: (event, fields) => events.push({ event, ...fields }),
+  });
+  assert.equal(result.success, true);
+  assert.equal(result.requests, 2);
+  const fu = events.find(e => e.event === "followup_queued");
+  assert.ok(fu, "收敛后应触发 followUp");
+  assert.equal(fu.kind, "missing");
+});
+
+test("提交被拒后放弃，followUp 转达拒绝原因并补交成功", async () => {
+  const events = [];
+  let attempts = 0;
+  const result = await runFullReview(start(), {
+    streamFn: controlled([{ content: [submit] }, { content: [{ type: "text", text: "give up" }], reason: "stop" },
+      { content: [{ ...submit, id: "resubmit" }] }]),
+    callTool: async () => {
+      if (++attempts === 1) throw new Error("Java 工具请求失败（HTTP 400）：证据不存在");
+      return { accepted: true };
+    }, trace: (event, fields) => events.push({ event, ...fields }),
+  });
+  assert.equal(result.success, true);
+  assert.equal(result.requests, 3);
+  const fu = events.find(e => e.event === "followup_queued");
+  assert.ok(fu, "被拒后放弃应触发 followUp");
+  assert.equal(fu.kind, "rejected");
+});

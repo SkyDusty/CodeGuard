@@ -228,6 +228,29 @@ class M2ReviewTest {
         assertThat(result.at("/matches/0/line").asInt()).isEqualTo(4);
     }
 
+    @Test
+    void aggregatesHunksPerFileAndPreAllocatesBranchIds() throws Exception {
+        M2Fixture fixture = M2Fixture.create(temp.resolve("repo"));
+        M2Review review = review(fixture, fixture.defect());
+        var points = review.changePoints();
+        assertThat(points).hasSize(3);
+        assertThat(points.get(0).branchId()).isEqualTo("branch-1");
+        assertThat(points.get(0).type()).isEqualTo("MODIFY");
+        assertThat(points.get(0).path()).isEqualTo(M2Fixture.POLICY);
+        assertThat(points.stream().map(M2Review.ChangePoint::branchId))
+                .containsExactly("branch-1", "branch-2", "branch-3");
+        // 每个文件级调查点都预登记了 Base/Target 证据，供分支零额外取证时合法引用。
+        assertThat(points.get(0).base()).isNotNull();
+        assertThat(points.get(0).target()).isNotNull();
+        assertThat(points.get(0).base().evidenceId()).isNotBlank();
+        assertThat(points.get(0).target().evidenceId()).isNotBlank();
+        JsonNode node = json.valueToTree(points.get(0));
+        assertThat(node.path("branchId").asText()).isEqualTo("branch-1");
+        assertThat(node.path("files").isArray()).isTrue();
+        assertThat(node.path("targetRanges").isArray()).isTrue();
+        assertThat(node.path("base").path("evidenceId").asText()).isNotBlank();
+    }
+
     private M2Review review(M2Fixture fixture, String target) throws Exception {
         return M2Review.open(UUID.randomUUID().toString(), fixture.repo(), fixture.base(), target,
                 new EvidenceStore(temp.resolve("data"), json));
