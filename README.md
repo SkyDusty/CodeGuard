@@ -23,6 +23,10 @@
 模型请求与 6 类工具调用的完整时间线（可展开入参/返回）、风险发现（可点击 Evidence ID 查看代码片段原文）、
 真实测试执行记录、取证索引与报告原文。
 
+> 🔧 **当前版本新增能力**（历史回放为 M6 / CR 时期的真实运行，未包含）：
+> - **自研轻量会话树**：按文件级改动点分支调查，Branch Summary 与异常降级摘要回流主线（单改动点自动短路、验证收归主线）。[设计方案](docs/project/CodeGuard-SessionTree会话树与BranchSummary-设计方案.md) · [off/on 对比记录](docs/project/CodeGuard-SessionTree-对比记录.md)
+> - **Steering / Follow-up 软引导**：轮次边界注入预算预警与重复检索纠偏，收敛后交付门禁补漏。[设计方案](docs/project/CodeGuard-Pi-Steering与FollowUp控制器-设计方案.md)
+
 > 回放页由 [`replay/build_replay.py`](replay/build_replay.py) 从任务数据目录一键生成（见下文），数据全部内联在单个 HTML 里。
 
 > 📦 完整展示材料（架构图 Mermaid / 真实报告样例 / 评测结果表 / 复现步骤）见 [docs/项目展示.md](docs/项目展示.md)。
@@ -74,13 +78,15 @@ flowchart LR
 | `runVerification` | 执行模型选中的已有测试 | **只能运行 Java 已返回的 testId**，固定 argv，容器断网 |
 | `submitReview` | 提交结论与证据引用 | Java 校验结构、ID 真实性后才接受 |
 
+> 会话树开启时，分支调查使用其中**四个只读工具 + `submitBranchSummary`**（结构化分支小结，branchId 由 Java 预分配并校验），验证统一由主线执行。
+
 ## 五个工程亮点
 
 | 方向 | 解决的问题 |
 |---|---|
 | **Agent 自主审查** | 下一步查什么不能预先写死；模型按前一步结果选择行动 |
-| **Context Engineering** | 全仓库太大、一页 diff 不够；用方法/行窗口按需裁剪，Evidence 保留可回查来源 |
-| **Agent Harness** | 模型建议不能变成任意执行权；白名单 + 参数校验 + Docker 隔离 + 分层超时 |
+| **Context Engineering** | 全仓库太大、一页 diff 不够；方法/行窗口按需裁剪 + 自研会话树按文件级改动点分支调查、Branch Summary 回流主线，Evidence 保留可回查来源 |
+| **Agent Harness** | 模型建议不能变成任意执行权；白名单 + 参数校验 + Docker 隔离 + 分层超时 + Steering 软预警纠偏 + Follow-up 交付门禁 |
 | **异步 Workflow** | 长任务要可查询、可中断；状态机 + 幂等 + 两个有界 worker + 重启中断识别 |
 | **Agent Evaluation** | 能跑通 ≠ 审查有用；固定 Git 夹具 + 同模型基线对照 + 保留误报/漏检与 Token/Trace 记录 |
 
